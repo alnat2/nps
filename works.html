@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Портфолио работ - Александр Белоглазкин, UX/UI дизайнер">
     <title>Портфолио работ - Александр Белоглазкин</title>
+    <link rel="preload" href="fonts/TikTokSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261002-3">
     <link rel="icon" href="favicon.ico?v=3" sizes="32x32">
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=3">
@@ -15,10 +16,10 @@
     <header id="header" class="header-wrapper">
         <div class="container top-nav">
             <a href="index.html" class="logo">
-                <img src="assets/images/logo.svg" alt="АБ" class="logo-img">
+                <img src="assets/images/logo.svg" alt="АБ" class="logo-img" width="47" height="23">
             </a>
             
-            <nav class="actions-menu desktop-only">
+            <nav class="actions-menu desktop-only" aria-label="Основное меню">
                 <a href="index.html" class="nav-link">Главная</a>
                 <a href="assets/cv-alexander-beloglazkin.pdf" class="nav-link highlight" target="_blank" data-token="menu/resume">Скачать резюме</a>
             </nav>
@@ -26,11 +27,11 @@
             <div class="contacts">
                 <a href="mailto:alex.beloglazkin@gmail.com" class="contact-item">
                     <span class="contact-text" data-token="contact/mail-label">Почта</span>
-                    <img src="assets/images/mail.svg" alt="Mail" />
+                    <img src="assets/images/mail.svg" alt="Mail" width="20" height="20" />
                 </a>
                 <a href="https://t.me/alnat2" class="contact-item" target="_blank">
                     <span class="contact-text" data-token="contact/telegram-label">Телеграм</span>
-                    <img src="assets/images/telegram.svg" alt="Telegram" />
+                    <img src="assets/images/telegram.svg" alt="Telegram" width="20" height="20" />
                 </a>
             </div>
 
@@ -46,18 +47,18 @@
 
     <!-- MOBILE MENU OVERLAY -->
     <div class="mobile-menu-overlay" id="mobile-menu">
-        <nav class="mobile-nav">
+        <nav class="mobile-nav" aria-label="Мобильное меню">
             <a href="index.html" class="nav-link">Главная</a>
             <a href="assets/cv-alexander-beloglazkin.pdf" class="nav-link highlight" target="_blank" data-token="menu/resume">Скачать резюме</a>
         </nav>
         <div class="mobile-menu-contacts">
             <a href="mailto:alex.beloglazkin@gmail.com" class="mobile-menu-contact">
                 <span data-token="contact/mail-label">Почта</span>
-                <img src="assets/images/mail.svg" alt="" aria-hidden="true">
+                <img src="assets/images/mail.svg" alt="" aria-hidden="true" width="20" height="20">
             </a>
             <a href="https://t.me/alnat2" class="mobile-menu-contact" target="_blank">
                 <span data-token="contact/telegram-label">Телеграм</span>
-                <img src="assets/images/telegram.svg" alt="" aria-hidden="true">
+                <img src="assets/images/telegram.svg" alt="" aria-hidden="true" width="20" height="20">
             </a>
         </div>
     </div>
@@ -72,8 +73,10 @@
                         <p class="works-hero-subtitle">Кейсы за последние несколько лет: контекст, решения, результат.</p>
                     </div>
                     <article class="case-card case-card-featured">
-                        <img src="assets/images/case-card-bg.png" alt="Оптовая закупка цветов в одном интерфейсе" class="case-bg case-bg-desktop">
-                        <img src="assets/images/case-card-bg-mobile.png" alt="Оптовая закупка цветов в одном интерфейсе" class="case-bg case-bg-mobile">
+                        <picture class="case-bg">
+                            <source media="(min-width: 768px)" srcset="assets/images/case-card-bg.webp" width="1220" height="900">
+                            <img src="assets/images/case-card-bg-mobile.webp" alt="Оптовая закупка цветов в одном интерфейсе" width="640" height="840" fetchpriority="high">
+                        </picture>
                         <div class="case-content">
                             <div class="tags">
                                 <span class="tag">B2B</span>
@@ -85,7 +88,7 @@
                             </div>
                         </div>
                         <a href="#" class="case-btn" aria-disabled="true" tabindex="-1">
-                            Подробнее <span class="case-btn-icon" aria-hidden="true"><img src="assets/images/arrow-right-double.svg" alt=""></span>
+                            Подробнее <span class="case-btn-icon" aria-hidden="true"><img src="assets/images/arrow-right-double.svg" alt="" width="24" height="24"></span>
                         </a>
                     </article>
                 </div>
@@ -98,8 +101,10 @@
                 <div class="works-cases-grid">
                     <!-- Case Card 1 -->
                     <article class="case-card">
-                        <img src="assets/images/case-optima-desktop.png" alt="Создание дизайн-системы OptimaService" class="case-bg case-bg-desktop">
-                        <img src="assets/images/case-optima-mobile.png" alt="Создание дизайн-системы OptimaService" class="case-bg case-bg-mobile">
+                        <picture class="case-bg">
+                            <source media="(min-width: 1280px)" srcset="assets/images/case-optima-desktop.webp" width="1220" height="900">
+                            <img src="assets/images/case-optima-mobile.webp" alt="Создание дизайн-системы OptimaService" width="640" height="840" loading="lazy">
+                        </picture>
                         <div class="case-content">
                             <div class="tags">
                                 <span class="tag">Retail</span>
@@ -111,14 +116,16 @@
                             </div>
                         </div>
                         <a href="optima.html" class="case-btn">
-                            Подробнее <span class="case-btn-icon" aria-hidden="true"><img src="assets/images/arrow-right-double.svg" alt=""></span>
+                            Подробнее <span class="case-btn-icon" aria-hidden="true"><img src="assets/images/arrow-right-double.svg" alt="" width="24" height="24" loading="lazy"></span>
                         </a>
                     </article>
 
                     <!-- Case Card 2 -->
                     <article class="case-card">
-                        <img src="assets/images/case-mortgage-desktop.png" alt="Сервис залогового кредитования" class="case-bg case-bg-desktop">
-                        <img src="assets/images/case-mortgage-mobile.png" alt="Сервис залогового кредитования" class="case-bg case-bg-mobile">
+                        <picture class="case-bg">
+                            <source media="(min-width: 1280px)" srcset="assets/images/case-mortgage-desktop.webp" width="1220" height="900">
+                            <img src="assets/images/case-mortgage-mobile.webp" alt="Сервис залогового кредитования" width="640" height="840" loading="lazy">
+                        </picture>
                         <div class="case-content">
                             <div class="tags">
                                 <span class="tag">Fintech</span>
@@ -130,14 +137,16 @@
                             </div>
                         </div>
                         <a href="https://www.behance.net/gallery/186603871/servis-kreditovanija-pod-zalog-nedvizhimosti" target="_blank" rel="noopener noreferrer" class="case-btn">
-                            Подробнее <span class="case-btn-icon" aria-hidden="true"><img src="assets/images/arrow-right-double.svg" alt=""></span>
+                            Подробнее <span class="case-btn-icon" aria-hidden="true"><img src="assets/images/arrow-right-double.svg" alt="" width="24" height="24" loading="lazy"></span>
                         </a>
                     </article>
 
                     <!-- Case Card 3 -->
                     <article class="case-card">
-                        <img src="assets/images/case-cpro-card-desktop.png" alt="Пилотная версия для КредитПро" class="case-bg case-bg-desktop">
-                        <img src="assets/images/case-cpro-card-mobile.png" alt="Пилотная версия для КредитПро" class="case-bg case-bg-mobile">
+                        <picture class="case-bg">
+                            <source media="(min-width: 1280px)" srcset="assets/images/case-cpro-card-desktop.webp" width="1220" height="900">
+                            <img src="assets/images/case-cpro-card-mobile.webp" alt="Пилотная версия для КредитПро" width="640" height="840" loading="lazy">
+                        </picture>
                         <div class="case-content">
                             <div class="tags">
                                 <span class="tag">Fintech</span>
@@ -149,14 +158,16 @@
                             </div>
                         </div>
                         <a href="cpro.html" class="case-btn">
-                            Подробнее <span class="case-btn-icon" aria-hidden="true"><img src="assets/images/arrow-right-double.svg" alt=""></span>
+                            Подробнее <span class="case-btn-icon" aria-hidden="true"><img src="assets/images/arrow-right-double.svg" alt="" width="24" height="24" loading="lazy"></span>
                         </a>
                     </article>
 
                     <!-- Case Card 4 -->
                     <article class="case-card">
-                        <img src="assets/images/case-router-desktop.png" alt="Редизайн веб-панели маршрутизатора" class="case-bg case-bg-desktop">
-                        <img src="assets/images/case-router-mobile.png" alt="Редизайн веб-панели маршрутизатора" class="case-bg case-bg-mobile">
+                        <picture class="case-bg">
+                            <source media="(min-width: 1280px)" srcset="assets/images/case-router-desktop.webp" width="1220" height="900">
+                            <img src="assets/images/case-router-mobile.webp" alt="Редизайн веб-панели маршрутизатора" width="640" height="840" loading="lazy">
+                        </picture>
                         <div class="case-content">
                             <div class="tags">
                                 <span class="tag">Concept</span>
@@ -168,7 +179,7 @@
                             </div>
                         </div>
                         <a href="https://www.behance.net/gallery/223629111/Redesign-Netis-router-web-panel" target="_blank" rel="noopener noreferrer" class="case-btn">
-                            Подробнее <span class="case-btn-icon" aria-hidden="true"><img src="assets/images/arrow-right-double.svg" alt=""></span>
+                            Подробнее <span class="case-btn-icon" aria-hidden="true"><img src="assets/images/arrow-right-double.svg" alt="" width="24" height="24" loading="lazy"></span>
                         </a>
                     </article>
                 </div>
@@ -178,8 +189,8 @@
 
     <!-- FOOTER / CONTACTS -->
     <footer id="contact" class="contact-section">
-        <img src="assets/images/contact-glowing.svg" alt="" class="contact-glowing" aria-hidden="true">
-        <img src="assets/images/texturegroup.svg" alt="" class="contact-texture" aria-hidden="true">
+        <img src="assets/images/contact-glowing.svg" alt="" class="contact-glowing" aria-hidden="true" width="1280" height="1140" loading="lazy">
+        <img src="assets/images/texturegroup.svg" alt="" class="contact-texture" aria-hidden="true" width="730" height="495" loading="lazy">
         <div class="contact-content">
             <div class="contact-left">
                 <h2>Открыт к предложениям</h2>
@@ -205,7 +216,7 @@
         </div>
         <div class="footer-bottom">
             <span><span class="footer-copy-name">© 2026 Александр Белоглазкин</span><span class="footer-copy-role"> — UX/UI дизайнер</span></span>
-            <nav class="footer-nav">
+            <nav class="footer-nav" aria-label="Навигация в подвале">
                 <a href="#header" aria-current="page">Работы</a>
                 <a href="index.html#experience">Опыт</a>
                 <a href="index.html#skills">Навыки</a>

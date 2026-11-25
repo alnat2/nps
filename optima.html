@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Дизайн-система OptimaService: от аудита до внедрения. Кейс UX/UI дизайнера Александра Белоглазкина.">
     <title>OptimaService — Александр Белоглазкин</title>
+    <link rel="preload" href="fonts/TikTokSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261118-2">
     <link rel="icon" href="favicon.ico?v=3" sizes="32x32">
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=3">
@@ -15,10 +16,10 @@
     <header id="header" class="header-wrapper">
         <div class="container top-nav">
             <a href="index.html" class="logo">
-                <img src="assets/images/logo.svg" alt="АБ" class="logo-img">
+                <img src="assets/images/logo.svg" alt="АБ" class="logo-img" width="47" height="23">
             </a>
             
-            <nav class="actions-menu desktop-only">
+            <nav class="actions-menu desktop-only" aria-label="Основное меню">
                 <a href="index.html" class="nav-link" data-token="menu/item4">Главная</a>
                 <a href="works.html" class="nav-link" data-token="menu/item5">Все работы</a>
                 <a href="assets/cv-alexander-beloglazkin.pdf" class="nav-link highlight" target="_blank" data-token="menu/resume">Скачать резюме</a>
@@ -27,11 +28,11 @@
             <div class="contacts">
                 <a href="mailto:alex.beloglazkin@gmail.com" class="contact-item">
                     <span class="contact-text" data-token="contact/mail-label">Почта</span>
-                    <img src="assets/images/mail.svg" alt="Mail" />
+                    <img src="assets/images/mail.svg" alt="Mail" width="20" height="20" />
                 </a>
                 <a href="https://t.me/alnat2" class="contact-item" target="_blank">
                     <span class="contact-text" data-token="contact/telegram-label">Телеграм</span>
-                    <img src="assets/images/telegram.svg" alt="Telegram" />
+                    <img src="assets/images/telegram.svg" alt="Telegram" width="20" height="20" />
                 </a>
             </div>
 
@@ -47,7 +48,7 @@
 
     <!-- MOBILE MENU OVERLAY -->
     <div class="mobile-menu-overlay" id="mobile-menu">
-        <nav class="mobile-nav">
+        <nav class="mobile-nav" aria-label="Мобильное меню">
             <a href="index.html" class="nav-link" data-token="menu/item4">Главная</a>
             <a href="works.html" class="nav-link" data-token="menu/item5">Все работы</a>
             <a href="assets/cv-alexander-beloglazkin.pdf" class="nav-link highlight" target="_blank" data-token="menu/resume">Скачать резюме</a>
@@ -55,11 +56,11 @@
         <div class="mobile-menu-contacts">
             <a href="mailto:alex.beloglazkin@gmail.com" class="mobile-menu-contact">
                 <span data-token="contact/mail-label">Почта</span>
-                <img src="assets/images/mail.svg" alt="" aria-hidden="true">
+                <img src="assets/images/mail.svg" alt="" aria-hidden="true" width="20" height="20">
             </a>
             <a href="https://t.me/alnat2" class="mobile-menu-contact" target="_blank">
                 <span data-token="contact/telegram-label">Телеграм</span>
-                <img src="assets/images/telegram.svg" alt="" aria-hidden="true">
+                <img src="assets/images/telegram.svg" alt="" aria-hidden="true" width="20" height="20">
             </a>
         </div>
     </div>
@@ -75,9 +76,11 @@
                     </div>
 
                     <article class="case-card case-card-featured scase-banner-card optima-banner-card">
-                        <img src="assets/images/optima-hero-desktop.png" alt="Дизайн-система OptimaService: от аудита до внедрения" class="case-bg case-bg-desktop">
-                        <img src="assets/images/optima-hero-tablet.png" alt="Дизайн-система OptimaService: от аудита до внедрения" class="case-bg case-bg-tablet">
-                        <img src="assets/images/optima-hero-mobile.png" alt="Дизайн-система OptimaService: от аудита до внедрения" class="case-bg case-bg-mobile">
+                        <picture class="case-bg">
+                            <source media="(min-width: 1280px)" srcset="assets/images/optima-hero-desktop.webp" width="2480" height="900">
+                            <source media="(min-width: 768px)" srcset="assets/images/optima-hero-tablet.webp" width="1520" height="900">
+                            <img src="assets/images/optima-hero-mobile.webp" alt="Дизайн-система OptimaService: от аудита до внедрения" width="656" height="840" fetchpriority="high">
+                        </picture>
                         <div class="case-content">
                             <div class="tags"></div>
                             <div class="case-text">
@@ -91,7 +94,7 @@
                         <div class="short-info-items">
                             <div class="informer">
                                 <div class="informer-icon">
-                                    <img src="assets/images/icon-case-role.svg" alt="" aria-hidden="true">
+                                    <img src="assets/images/icon-case-role.svg" alt="" aria-hidden="true" width="24" height="24">
                                 </div>
                                 <span class="informer-title">Дизайнер ДС</span>
                                 <span class="informer-subtitle">Роль в проекте</span>
@@ -99,7 +102,7 @@
 
                             <a href="https://optimaservis.su" class="informer" target="_blank" rel="noopener noreferrer">
                                 <div class="informer-icon">
-                                    <img src="assets/images/icon-case-link.svg" alt="" aria-hidden="true">
+                                    <img src="assets/images/icon-case-link.svg" alt="" aria-hidden="true" width="24" height="24">
                                 </div>
                                 <span class="informer-title">Optimaservis.su</span>
                                 <span class="informer-subtitle">Сайт проекта</span>
@@ -107,7 +110,7 @@
 
                             <div class="informer">
                                 <div class="informer-icon">
-                                    <img src="assets/images/icon-case-duration.svg" alt="" aria-hidden="true">
+                                    <img src="assets/images/icon-case-duration.svg" alt="" aria-hidden="true" width="24" height="24">
                                 </div>
                                 <span class="informer-title">4 месяца</span>
                                 <span class="informer-subtitle">Длительность проекта</span>
@@ -115,7 +118,7 @@
 
                             <div class="informer">
                                 <div class="informer-icon">
-                                    <img src="assets/images/icon-case-platform.svg" alt="" aria-hidden="true">
+                                    <img src="assets/images/icon-case-platform.svg" alt="" aria-hidden="true" width="24" height="24">
                                 </div>
                                 <span class="informer-title">Web</span>
                                 <span class="informer-subtitle">Платформа</span>
@@ -172,7 +175,7 @@
                         <div class="kpi-card">
                             <div class="kpi-card-top">
                                 <div class="kpi-icon-wrap">
-                                    <img src="assets/images/icon-kpi-components.svg" alt="" class="kpi-icon" aria-hidden="true">
+                                    <img src="assets/images/icon-kpi-components.svg" alt="" class="kpi-icon" aria-hidden="true" width="32" height="32" loading="lazy">
                                 </div>
                                 <div class="kpi-metric">200+</div>
                             </div>
@@ -182,7 +185,7 @@
                         <div class="kpi-card">
                             <div class="kpi-card-top">
                                 <div class="kpi-icon-wrap">
-                                    <img src="assets/images/icon-kpi-screens.svg" alt="" class="kpi-icon" aria-hidden="true">
+                                    <img src="assets/images/icon-kpi-screens.svg" alt="" class="kpi-icon" aria-hidden="true" width="32" height="32" loading="lazy">
                                 </div>
                                 <div class="kpi-metric">40+</div>
                             </div>
@@ -192,7 +195,7 @@
                         <div class="kpi-card">
                             <div class="kpi-card-top">
                                 <div class="kpi-icon-wrap">
-                                    <img src="assets/images/icon-kpi-time.svg" alt="" class="kpi-icon" aria-hidden="true">
+                                    <img src="assets/images/icon-kpi-time.svg" alt="" class="kpi-icon" aria-hidden="true" width="32" height="32" loading="lazy">
                                 </div>
                                 <div class="kpi-metric">15 - 30 мин</div>
                             </div>
@@ -222,8 +225,8 @@
                         <div class="chapter-content">
                             <div class="chapter-img-wrap">
                                 <picture>
-                                    <source media="(min-width: 1280px)" srcset="assets/images/optima-audit.png">
-                                    <img src="assets/images/optima-audit-banner.png" alt="Аудит компонентов OptimaService" class="chapter-img">
+                                    <source media="(min-width: 1280px)" srcset="assets/images/optima-audit.webp" width="820" height="820">
+                                    <img src="assets/images/optima-audit-banner.webp" alt="Аудит компонентов OptimaService" class="chapter-img" width="660" height="400" loading="lazy">
                                 </picture>
                             </div>
                             <div class="chapter-text">
@@ -248,8 +251,8 @@
                             </div>
                             <div class="chapter-img-wrap">
                                 <picture>
-                                    <source media="(min-width: 768px)" srcset="assets/images/optima-typography.png">
-                                    <img src="assets/images/optima-typography-banner.png" alt="Типографика в Figma" class="chapter-img">
+                                    <source media="(min-width: 768px)" srcset="assets/images/optima-typography.webp" width="820" height="820">
+                                    <img src="assets/images/optima-typography-banner.webp" alt="Типографика в Figma" class="chapter-img" width="660" height="400" loading="lazy">
                                 </picture>
                             </div>
                         </div>
@@ -277,7 +280,7 @@
                         <h2 class="chapter-title">Компоненты: библиотека для реальной сборки</h2>
                         <div class="chapter-content">
                             <div class="chapter-banner-wrap">
-                                <img src="assets/images/optima-components.png" alt="Библиотека компонентов OptimaService" class="chapter-banner-img">
+                                <img src="assets/images/optima-components.webp" alt="Библиотека компонентов OptimaService" class="chapter-banner-img" width="2480" height="900" loading="lazy">
                             </div>
                             <div class="chapter-text">
                                 <p>Библиотека включала кнопки, поля ввода, иконки, карточки товаров, элементы навигации и другие базовые компоненты. На их основе были собраны более крупные составные компоненты и готовые секции, что ускорило создание новых макетов. Дизайнер начинал экран с выбора подходящей секции, а не с поиска и копирования старых макетов.</p>
@@ -300,8 +303,8 @@
                         <div class="chapter-content">
                             <div class="chapter-img-wrap">
                                 <picture>
-                                    <source media="(min-width: 768px)" srcset="assets/images/optima-code.png">
-                                    <img src="assets/images/optima-code-banner.png" alt="Синхронизация Figma и кода" class="chapter-img">
+                                    <source media="(min-width: 768px)" srcset="assets/images/optima-code.webp" width="820" height="820">
+                                    <img src="assets/images/optima-code-banner.webp" alt="Синхронизация Figma и кода" class="chapter-img" width="660" height="400" loading="lazy">
                                 </picture>
                             </div>
                             <div class="chapter-text">
@@ -324,8 +327,8 @@
                             </div>
                             <div class="chapter-img-wrap">
                                 <picture>
-                                    <source media="(min-width: 768px)" srcset="assets/images/optima-storybook.png">
-                                    <img src="assets/images/optima-storybook-banner.png" alt="Storybook дизайн-ревью" class="chapter-img">
+                                    <source media="(min-width: 768px)" srcset="assets/images/optima-storybook.webp" width="820" height="820">
+                                    <img src="assets/images/optima-storybook-banner.webp" alt="Storybook дизайн-ревью" class="chapter-img" width="660" height="400" loading="lazy">
                                 </picture>
                             </div>
                         </div>
@@ -371,8 +374,8 @@
 
     <!-- FOOTER / CONTACTS -->
     <footer id="contact" class="contact-section">
-        <img src="assets/images/contact-glowing.svg" alt="" class="contact-glowing" aria-hidden="true">
-        <img src="assets/images/texturegroup.svg" alt="" class="contact-texture" aria-hidden="true">
+        <img src="assets/images/contact-glowing.svg" alt="" class="contact-glowing" aria-hidden="true" width="1280" height="1140" loading="lazy">
+        <img src="assets/images/texturegroup.svg" alt="" class="contact-texture" aria-hidden="true" width="730" height="495" loading="lazy">
         <div class="contact-content">
             <div class="contact-left">
                 <h2 data-token="cta/title">Открыт к предложениям</h2>
@@ -398,7 +401,7 @@
         </div>
         <div class="footer-bottom">
             <span data-token="copyright"><span class="footer-copy-name">© 2026 Александр Белоглазкин</span><span class="footer-copy-role"> — UX/UI дизайнер</span></span>
-            <nav class="footer-nav">
+            <nav class="footer-nav" aria-label="Навигация в подвале">
                 <a href="works.html" data-token="menu/item1">Работы</a>
                 <a href="index.html#experience" data-token="menu/item2">Опыт</a>
                 <a href="index.html#skills" data-token="menu/item3">Навыки</a>

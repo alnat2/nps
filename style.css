@@ -7,6 +7,7 @@
 }
 
 :root {
+  color-scheme: dark;
   --font-family: 'TikTok Sans', sans-serif;
   --font-family-base: var(--font-family);
   --text-lg-hero-kicker: 300 28px/1.3 var(--font-family-base);
@@ -53,26 +54,34 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
   scroll-padding-top: var(--header-height);
   overflow-x: hidden;
   width: 100%;
-  scrollbar-width: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--borders-outline) transparent;
 }
 
 body {
   font-family: var(--font-family);
   background-color: var(--bg-color);
   color: var(--text-primary);
-  min-height: 100vh;
+  min-height: 100dvh;
   overflow-x: hidden;
   width: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
-body::-webkit-scrollbar {
-  width: 0;
-  height: 0;
+body::-webkit-scrollbar { width: 6px; }
+body::-webkit-scrollbar-thumb { background: var(--borders-outline); border-radius: 3px; }
+body::-webkit-scrollbar-track { background: transparent; }
+
+:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 main {
@@ -83,7 +92,9 @@ main {
 a {
   text-decoration: none;
   color: inherit;
-  transition: all 0.2s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: all 0.2s ease;
+  }
 }
 
 /* CONTAINER SYSTEM */
@@ -103,7 +114,9 @@ a {
   height: var(--header-height);
   z-index: 1000;
   background-color: transparent;
-  transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+  }
 }
 
 .header-wrapper.is-sticky {
@@ -154,7 +167,9 @@ a {
   font-size: 18px;
   line-height: 1;
   color: var(--text-secondary);
-  transition: color 0.2s;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: color 0.2s;
+  }
 }
 .contact-item:hover .contact-text {
   color: var(--text-primary);
@@ -215,17 +230,23 @@ a {
 
 .menu-icon-animated .top-line {
   transform-origin: 18px 1px;
-  transition: transform 0.4s ease, opacity 0.4s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.4s ease, opacity 0.4s ease;
+  }
 }
 
 .menu-icon-animated .middle-line {
   transform-origin: 23.5px 14.2px;
-  transition: transform 0.4s ease, opacity 0.4s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.4s ease, opacity 0.4s ease;
+  }
 }
 
 .menu-icon-animated .bottom-line {
   transform-origin: 14px 27.2px;
-  transition: transform 0.4s ease, opacity 0.4s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.4s ease, opacity 0.4s ease;
+  }
 }
 
 .hamburger.is-open .top-line {
@@ -258,7 +279,9 @@ a {
   opacity: 0;
   pointer-events: none;
   transform: translateY(-10px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
 }
 .mobile-menu-overlay.open {
   opacity: 1;
@@ -441,7 +464,9 @@ main > section {
   position: relative;
   overflow: hidden;
   border: none;
-  transition: transform 0.2s ease, filter 0.2s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.2s ease, filter 0.2s ease;
+  }
 }
 
 .btn:hover {
@@ -574,9 +599,7 @@ main > section {
 .case-section .case-section-link-mobile,
 .skills-title-mobile,
 .skills-section .skills-section-link-mobile,
-.contact-mobile-break,
-.case-bg-mobile,
-.case-bg-tablet {
+.contact-mobile-break {
   display: none;
 }
 
@@ -664,6 +687,13 @@ main > section {
     height: 100%;
     object-fit: cover;
     z-index: 0;
+  }
+
+  .case-bg img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .case-content {
@@ -965,7 +995,9 @@ main > section {
   a.informer {
     text-decoration: none;
     color: inherit;
-    transition: opacity 0.2s ease;
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity 0.2s ease;
+    }
   }
 
   a.informer:hover {
@@ -2074,32 +2106,7 @@ main > section {
   .case-title-mobile,
   .case-section .case-section-link-mobile,
   .skills-title-mobile,
-  .skills-section .skills-section-link-mobile,
-  .case-bg-mobile {
-    display: none;
-  }
-
-  .case-bg-desktop {
-    display: block;
-  }
-
-  .cases-grid .case-bg-mobile,
-  .works-cases-grid .case-bg-mobile {
-    display: block;
-  }
-
-  .cases-grid .case-bg-desktop,
-  .works-cases-grid .case-bg-desktop {
-    display: none;
-  }
-
-  body.cpro-page .scase-banner-card .case-bg-tablet,
-  body.optima-page .scase-banner-card .case-bg-tablet {
-    display: block;
-  }
-
-  body.cpro-page .scase-banner-card .case-bg-desktop,
-  body.optima-page .scase-banner-card .case-bg-desktop {
+  .skills-section .skills-section-link-mobile {
     display: none;
   }
 
@@ -2831,14 +2838,6 @@ main > section {
     flex-basis: auto;
   }
 
-  .case-bg-desktop {
-    display: none;
-  }
-
-  .case-bg-mobile {
-    display: block;
-  }
-
   .case-content {
     width: 100%;
     align-items: flex-start;
@@ -3510,7 +3509,9 @@ main > section {
 
 /* --- Hover Animations --- */
 .case-btn {
-  transition: transform 0.2s ease, filter 0.2s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.2s ease, filter 0.2s ease;
+  }
 }
 .case-btn:hover {
   transform: translateY(-2px);
@@ -3524,7 +3525,9 @@ main > section {
 }
 
 .footer-nav a {
-  transition: transform 0.2s ease, filter 0.2s ease, color 0.2s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.2s ease, filter 0.2s ease, color 0.2s ease;
+  }
 }
 .footer-nav a:hover {
   transform: translateY(-2px);
@@ -3533,14 +3536,18 @@ main > section {
 }
 
 .section-link {
-  transition: color 0.2s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: color 0.2s ease;
+  }
 }
 .section-link:hover {
   color: #ffc458;
 }
 
 .nav-link.highlight {
-  transition: color 0.2s ease;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: color 0.2s ease;
+  }
 }
 .nav-link.highlight:hover {
   color: #ffc458;

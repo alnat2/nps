@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="КредитПро - Финансовый маркетплейс. Кейс UX/UI дизайнера Александра Белоглазкина.">
     <title>КредитПро — Александр Белоглазкин</title>
+    <link rel="preload" href="fonts/TikTokSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261007-1">
     <link rel="icon" href="favicon.ico?v=3" sizes="32x32">
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=3">
@@ -15,10 +16,10 @@
     <header id="header" class="header-wrapper">
         <div class="container top-nav">
             <a href="index.html" class="logo">
-                <img src="assets/images/logo.svg" alt="АБ" class="logo-img">
+                <img src="assets/images/logo.svg" alt="АБ" class="logo-img" width="47" height="23">
             </a>
             
-            <nav class="actions-menu desktop-only">
+            <nav class="actions-menu desktop-only" aria-label="Основное меню">
                 <a href="index.html" class="nav-link">Главная</a>
                 <a href="works.html" class="nav-link">Все работы</a>
                 <a href="assets/cv-alexander-beloglazkin.pdf" class="nav-link highlight" target="_blank" data-token="menu/resume">Скачать резюме</a>
@@ -27,11 +28,11 @@
             <div class="contacts">
                 <a href="mailto:alex.beloglazkin@gmail.com" class="contact-item">
                     <span class="contact-text" data-token="contact/mail-label">Почта</span>
-                    <img src="assets/images/mail.svg" alt="Mail" />
+                    <img src="assets/images/mail.svg" alt="Mail" width="20" height="20" />
                 </a>
                 <a href="https://t.me/alnat2" class="contact-item" target="_blank">
                     <span class="contact-text" data-token="contact/telegram-label">Телеграм</span>
-                    <img src="assets/images/telegram.svg" alt="Telegram" />
+                    <img src="assets/images/telegram.svg" alt="Telegram" width="20" height="20" />
                 </a>
             </div>
 
@@ -47,7 +48,7 @@
 
     <!-- MOBILE MENU OVERLAY -->
     <div class="mobile-menu-overlay" id="mobile-menu">
-        <nav class="mobile-nav">
+        <nav class="mobile-nav" aria-label="Мобильное меню">
             <a href="index.html" class="nav-link">Главная</a>
             <a href="works.html" class="nav-link">Все работы</a>
             <a href="assets/cv-alexander-beloglazkin.pdf" class="nav-link highlight" target="_blank" data-token="menu/resume">Скачать резюме</a>
@@ -55,11 +56,11 @@
         <div class="mobile-menu-contacts">
             <a href="mailto:alex.beloglazkin@gmail.com" class="mobile-menu-contact">
                 <span data-token="contact/mail-label">Почта</span>
-                <img src="assets/images/mail.svg" alt="" aria-hidden="true">
+                <img src="assets/images/mail.svg" alt="" aria-hidden="true" width="20" height="20">
             </a>
             <a href="https://t.me/alnat2" class="mobile-menu-contact" target="_blank">
                 <span data-token="contact/telegram-label">Телеграм</span>
-                <img src="assets/images/telegram.svg" alt="" aria-hidden="true">
+                <img src="assets/images/telegram.svg" alt="" aria-hidden="true" width="20" height="20">
             </a>
         </div>
     </div>
@@ -75,9 +76,11 @@
                     </div>
 
                     <article class="case-card case-card-featured scase-banner-card">
-                        <img src="assets/images/cpro-hero-desktop.png?v=20261007-1" alt="Пилотная версия для КредитПро" class="case-bg case-bg-desktop">
-                        <img src="assets/images/cpro-hero-tablet.png?v=20261007-1" alt="Пилотная версия для КредитПро" class="case-bg case-bg-tablet">
-                        <img src="assets/images/cpro-hero-mobile.png?v=20261007-1" alt="Пилотная версия для КредитПро" class="case-bg case-bg-mobile">
+                        <picture class="case-bg">
+                            <source media="(min-width: 1280px)" srcset="assets/images/cpro-hero-desktop.webp" width="2480" height="900">
+                            <source media="(min-width: 768px)" srcset="assets/images/cpro-hero-tablet.webp" width="1520" height="900">
+                            <img src="assets/images/cpro-hero-mobile.webp" alt="Пилотная версия для КредитПро" width="656" height="840" fetchpriority="high">
+                        </picture>
                         <div class="case-content">
                             <div class="tags"></div>
                             <div class="case-text">
@@ -91,7 +94,7 @@
                         <div class="short-info-items">
                             <div class="informer">
                                 <div class="informer-icon">
-                                    <img src="assets/images/icon-case-role.svg" alt="" aria-hidden="true">
+                                    <img src="assets/images/icon-case-role.svg" alt="" aria-hidden="true" width="24" height="24">
                                 </div>
                                 <span class="informer-title">UX/UI дизайнер</span>
                                 <span class="informer-subtitle">Роль в проекте</span>
@@ -99,7 +102,7 @@
 
                             <a href="https://credit-pro.pro" class="informer" target="_blank" rel="noopener noreferrer">
                                 <div class="informer-icon">
-                                    <img src="assets/images/icon-case-link.svg" alt="" aria-hidden="true">
+                                    <img src="assets/images/icon-case-link.svg" alt="" aria-hidden="true" width="24" height="24">
                                 </div>
                                 <span class="informer-title">Credit-pro.pro</span>
                                 <span class="informer-subtitle">Сайт проекта</span>
@@ -107,7 +110,7 @@
 
                             <div class="informer">
                                 <div class="informer-icon">
-                                    <img src="assets/images/icon-case-duration.svg" alt="" aria-hidden="true">
+                                    <img src="assets/images/icon-case-duration.svg" alt="" aria-hidden="true" width="24" height="24">
                                 </div>
                                 <span class="informer-title">3 месяца</span>
                                 <span class="informer-subtitle">Длительность проекта</span>
@@ -115,7 +118,7 @@
 
                             <div class="informer">
                                 <div class="informer-icon">
-                                    <img src="assets/images/icon-case-platform.svg" alt="" aria-hidden="true">
+                                    <img src="assets/images/icon-case-platform.svg" alt="" aria-hidden="true" width="24" height="24">
                                 </div>
                                 <span class="informer-title">Web</span>
                                 <span class="informer-subtitle">Платформа</span>
@@ -200,8 +203,8 @@
 
     <!-- FOOTER / CONTACTS -->
     <footer id="contact" class="contact-section">
-        <img src="assets/images/contact-glowing.svg" alt="" class="contact-glowing" aria-hidden="true">
-        <img src="assets/images/texturegroup.svg" alt="" class="contact-texture" aria-hidden="true">
+        <img src="assets/images/contact-glowing.svg" alt="" class="contact-glowing" aria-hidden="true" width="1280" height="1140" loading="lazy">
+        <img src="assets/images/texturegroup.svg" alt="" class="contact-texture" aria-hidden="true" width="730" height="495" loading="lazy">
         <div class="contact-content">
             <div class="contact-left">
                 <h2>Открыт к предложениям</h2>
@@ -227,7 +230,7 @@
         </div>
         <div class="footer-bottom">
             <span><span class="footer-copy-name">© 2026 Александр Белоглазкин</span><span class="footer-copy-role"> — UX/UI дизайнер</span></span>
-            <nav class="footer-nav">
+            <nav class="footer-nav" aria-label="Навигация в подвале">
                 <a href="works.html">Работы</a>
                 <a href="index.html#experience">Опыт</a>
                 <a href="index.html#skills">Навыки</a>

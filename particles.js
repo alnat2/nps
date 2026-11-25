@@ -100,15 +100,16 @@ for (let i = 0; i < PARTICLE_COUNT; i++) {
   particles.push(new Particle());
 }
 
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (prefersReducedMotion) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (const particle of particles) particle.draw();
+  return;
+}
+
 let animationId = null;
 
 function animate() {
-  // Skip animation when canvas is hidden (e.g. mobile ≤1024px)
-  if (canvas.offsetParent === null) {
-    animationId = requestAnimationFrame(animate);
-    return;
-  }
-
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   
   // Draw particles
@@ -120,7 +121,17 @@ function animate() {
   animationId = requestAnimationFrame(animate);
 }
 
-// Start animation loop
-animate();
+const visibilityObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      if (!animationId) animationId = requestAnimationFrame(animate);
+    } else {
+      cancelAnimationFrame(animationId);
+      animationId = null;
+    }
+  });
+}, { threshold: 0 });
+
+visibilityObserver.observe(canvas);
 
 }); // end DOMContentLoaded
