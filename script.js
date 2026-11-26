@@ -1,14 +1,21 @@
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Sticky Header
     const header = document.getElementById('header');
-    
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 80) {
-            header.classList.add('is-sticky');
-        } else {
-            header.classList.remove('is-sticky');
-        }
-    });
+    if (header) {
+        const stickySentinel = document.createElement('div');
+        stickySentinel.className = 'sticky-sentinel';
+        stickySentinel.setAttribute('aria-hidden', 'true');
+        document.body.prepend(stickySentinel);
+
+        const stickyObserver = new IntersectionObserver(
+            ([entry]) => {
+                // Only add is-sticky when sentinel scrolled above top edge (and ignore rare bottom exits)
+                header.classList.toggle('is-sticky', !entry.isIntersecting && entry.boundingClientRect.top < 0);
+            },
+            { threshold: 0 }
+        );
+        stickyObserver.observe(stickySentinel);
+    }
 
     // 2. Mobile Menu Toggle
     const hamburger = document.querySelector('.hamburger');

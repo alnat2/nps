@@ -65,6 +65,7 @@ html {
 }
 
 body {
+  position: relative;
   font-family: var(--font-family);
   background-color: var(--bg-color);
   color: var(--text-primary);
@@ -106,6 +107,16 @@ a {
 }
 
 /* HEADER (TOPNAV) */
+.sticky-sentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 80px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
 .header-wrapper {
   position: fixed;
   top: 0;
@@ -849,7 +860,8 @@ main > section {
     flex: 0 0 auto;
   }
 
-  .case-card-featured .case-text h3 {
+  .case-card-featured .case-text h3,
+  .case-card-featured .case-text p {
     max-width: none;
   }
 
@@ -1013,7 +1025,7 @@ main > section {
     position: relative;
     width: 100%;
     padding-top: 64px;
-    padding-bottom: 64px;
+    padding-bottom: 0;
   }
 
   .scase-story-container {
@@ -1280,7 +1292,7 @@ main > section {
     color: var(--text-secondary);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 0;
   }
 
   .chapter-text p {
@@ -1307,7 +1319,7 @@ main > section {
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 0;
   }
 
   .chapter-list li {
@@ -1331,6 +1343,10 @@ main > section {
 
   .chapter-tokens-list li {
     padding-left: 0;
+  }
+
+  .chapter-tokens-list + p {
+    margin-top: 1.5em;
   }
 
   .chapter-layout-img-text .chapter-content {
@@ -2236,8 +2252,8 @@ main > section {
 
   /* Scase Hero Tablet */
   .scase-hero-container {
-    padding-top: 40px;
-    padding-bottom: 0;
+    padding-top: 20px;
+    padding-bottom: 32px;
   }
 
   .scase-hero-info {
@@ -2290,8 +2306,8 @@ main > section {
 
   /* Scase Story Tablet */
   .scase-story-section {
-    padding-top: 40px;
-    padding-bottom: 40px;
+    padding-top: 0;
+    padding-bottom: 0;
   }
 
   .case-story {
@@ -2921,7 +2937,7 @@ main > section {
 
   .scase-hero-container {
     padding-top: 0;
-    padding-bottom: 0;
+    padding-bottom: 20px;
   }
 
   .scase-hero-info {
@@ -3002,7 +3018,7 @@ main > section {
 
   /* Scase Story Mobile */
   .scase-story-section {
-    padding-top: 24px;
+    padding-top: 0;
     padding-bottom: 24px;
   }
 
