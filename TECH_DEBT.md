@@ -24,3 +24,18 @@ Recommended future refactor:
 - Preserve the current visual output with screenshot checks for mobile, tablet, and desktop.
 
 Risk: high visual-regression risk. Do this as a separate branch/task after layout stabilization, not together with Figma section implementation.
+
+## Backlog: SEO and metadata
+
+Status: planned.
+
+Prerequisites before implementation:
+
+- Confirm the production canonical domain URL.
+- Prepare Open Graph preview image (`og:image`, e.g. 1200×630) in `assets/images/`.
+
+Tasks across all pages (`index.html`, `works.html`, `cpro.html`, `optima.html`):
+
+- Add `og:type`, `og:title`, `og:description`, `og:url`, `og:image` and `twitter:card` meta tags (required for clean link previews in Telegram and other messengers).
+- Add `<link rel="canonical" ...>` and `<meta name="theme-color" ...>`.
+- Add `robots.txt` and `sitemap.xml` at the site root.
