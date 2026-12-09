@@ -202,7 +202,7 @@ a {
   padding: 12px 20px;
   border-radius: 40px;
   background: rgba(255, 255, 255, 0.05);
-  box-shadow: inset 1px 1px 1px 0px #725c73;
+  box-shadow: 1px 1px 6px 0px #160c04, inset -1px -1px 2px 0px #181514, inset 1px 1px 1px 0px rgba(255, 255, 255, 0.05), inset 2px 2px 1px 0px rgba(255, 255, 255, 0.05);
 }
 
 .nav-link {
@@ -1232,13 +1232,13 @@ main > section {
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0px 1px 1px #071411, inset 0px -2px 1px 0px #20312d;
+    box-shadow: 0px 1px 2px 0px #061814, inset 0px -2px 1px 0px #2a2a2a;
     flex-shrink: 0;
   }
 
   .kpi-icon {
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
     display: block;
   }
 
