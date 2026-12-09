@@ -46,7 +46,7 @@
     </header>
 
     <!-- MOBILE MENU OVERLAY -->
-    <div class="mobile-menu-overlay" id="mobile-menu">
+    <div class="mobile-menu-overlay" id="mobile-menu" inert>
         <nav class="mobile-nav" aria-label="Мобильное меню">
             <a href="index.html" class="nav-link">Главная</a>
             <a href="assets/cv-alexander-beloglazkin.pdf" class="nav-link highlight" target="_blank" data-token="menu/resume">Скачать резюме</a>
@@ -87,9 +87,9 @@
                                 <p>Сценарии закупки и объединение интерфейсных решений в единую систему</p>
                             </div>
                         </div>
-                        <a href="#" class="case-btn" aria-disabled="true" tabindex="-1">
+                        <button type="button" class="case-btn" disabled>
                             Подробнее <span class="case-btn-icon" aria-hidden="true"><img src="assets/images/arrow-right-double.svg" alt="" width="24" height="24"></span>
-                        </a>
+                        </button>
                     </article>
                 </div>
             </div>

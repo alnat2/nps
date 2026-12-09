@@ -289,15 +289,25 @@ a {
   box-shadow: 0 4px 2px #251623;
   opacity: 0;
   pointer-events: none;
+  visibility: hidden;
   transform: translateY(-10px);
   @media (prefers-reduced-motion: no-preference) {
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
   }
 }
 .mobile-menu-overlay.open {
   opacity: 1;
   pointer-events: auto;
+  visibility: visible;
   transform: translateY(0);
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s;
+  }
+}
+@media (min-width: 768px) {
+  .mobile-menu-overlay {
+    display: none;
+  }
 }
 
 .mobile-nav {
@@ -3533,11 +3543,13 @@ main > section {
   transform: translateY(-2px);
   filter: brightness(1.2);
 }
+.case-btn:disabled,
 .case-btn[aria-disabled="true"] {
   pointer-events: none;
   cursor: default;
   transform: none !important;
   filter: none !important;
+  color: var(--text-invert);
 }
 
 .footer-nav a {
