@@ -710,11 +710,16 @@ main > section {
     z-index: 0;
   }
 
-  .case-bg img {
+  .case-bg img,
+  .case-bg-video {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  .case-bg-video {
+    pointer-events: none;
   }
 
   .case-content {
@@ -1158,6 +1163,60 @@ main > section {
     box-shadow: inset 1px 1px 2px 0px #8357b7;
   }
 
+  /* FLORES HUB CASE STYLES (DESKTOP) */
+  body.flores-page .scase-banner-card::after {
+    box-shadow: inset 1px 1px 2px 0 #fcaf9a;
+  }
+
+  body.flores-page .scase-banner-card .case-text h2 {
+    color: var(--text-invert);
+  }
+
+  .flores-story {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+    max-width: 1240px;
+  }
+
+  .flores-highlighters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+  }
+
+  .flores-highlighters .highlight-product {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .flores-highlighters .highlight-task {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .flores-highlighters .highlight-result {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .flores-highlighters .highlight-desc p + p {
+    margin-top: 0;
+  }
+
+  .chapter-decisions .chapter-content + .chapter-content {
+    margin-top: 16px;
+  }
+
+  .chapter-sublabel {
+    margin: 1.5em 0 0;
+    font: 600 18px/1.5 var(--font-family-base);
+    font-variation-settings: 'wdth' 100;
+    color: var(--text-secondary);
+  }
+
   /* OPTIMA CASE STYLES (DESKTOP) */
   body.optima-page .scase-banner-card {
     box-shadow: inset 1px 1px 2px 0px #5aa695;
@@ -1344,14 +1403,15 @@ main > section {
     position: relative;
   }
 
-  .chapter-text-only .chapter-list:not(.chapter-tokens-list) li::before {
+  .chapter-text-only .chapter-list:not(.chapter-tokens-list):not(.chapter-accent-list) li::before {
     content: "•";
     position: absolute;
     left: 0;
     color: var(--text-secondary);
   }
 
-  .chapter-tokens-list li {
+  .chapter-tokens-list li,
+  .chapter-accent-list li {
     padding-left: 0;
   }
 
@@ -1394,6 +1454,12 @@ main > section {
     aspect-ratio: 1240 / 454.67;
     border-radius: 20px;
     overflow: hidden;
+  }
+
+  .chapter-banner-wrap picture {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
   .chapter-banner-img {
@@ -2300,6 +2366,10 @@ main > section {
     font-variation-settings: 'wdth' 105;
   }
 
+  body.flores-page .scase-banner-card .case-bg-video {
+    object-position: right center;
+  }
+
   /* Scase Short Info Tablet */
   .case-short-info {
     min-height: 200px;
@@ -2335,14 +2405,16 @@ main > section {
     padding: 32px 24px;
   }
 
-  /* Optima Case Tablet */
-  .optima-story {
+  /* Optima & Flores Case Tablet */
+  .optima-story,
+  .flores-story {
     width: 100%;
     max-width: 760px;
     gap: 40px;
   }
 
-  .optima-highlighters {
+  .optima-highlighters,
+  .flores-highlighters {
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -2351,13 +2423,17 @@ main > section {
 
   .optima-highlighters .highlight-product,
   .optima-highlighters .highlight-task,
-  .optima-highlighters .highlight-responsibility {
+  .optima-highlighters .highlight-responsibility,
+  .flores-highlighters .highlight-product,
+  .flores-highlighters .highlight-task,
+  .flores-highlighters .highlight-result {
     grid-column: auto;
     grid-row: auto;
     width: 100%;
   }
 
-  .optima-page .kpi-section {
+  .optima-page .kpi-section,
+  .flores-page .kpi-section {
     display: flex;
     gap: 16px;
     width: 100%;
@@ -2370,23 +2446,27 @@ main > section {
     justify-content: flex-start;
   }
 
-  .optima-page .kpi-section::-webkit-scrollbar {
+  .optima-page .kpi-section::-webkit-scrollbar,
+  .flores-page .kpi-section::-webkit-scrollbar {
     display: none;
   }
 
-  .optima-page .kpi-card {
+  .optima-page .kpi-card,
+  .flores-page .kpi-card {
     flex: 0 0 309.33px;
     width: 309.33px;
     min-height: 259px;
     scroll-snap-align: start;
   }
 
-  .optima-page .case-chapter {
+  .optima-page .case-chapter,
+  .flores-page .case-chapter {
     gap: 24px;
     width: 100%;
   }
 
-  .optima-page .chapter-title {
+  .optima-page .chapter-title,
+  .flores-page .chapter-title {
     font-size: 36px;
     line-height: 1.2;
   }
@@ -2431,7 +2511,8 @@ main > section {
     overflow: hidden;
   }
 
-  .optima-page .chapter-layout-banner .chapter-banner-wrap {
+  .optima-page .chapter-layout-banner .chapter-banner-wrap,
+  .flores-page .chapter-layout-banner .chapter-banner-wrap {
     width: 100%;
     aspect-ratio: 600 / 220;
     border-radius: 20px;
@@ -2989,6 +3070,13 @@ main > section {
     text-align: left;
   }
 
+  body.flores-page .scase-banner-card {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 720 / 450;
+    padding: 0;
+  }
+
   /* Scase Short Info Mobile */
   .case-short-info {
     min-height: 312px;
@@ -3069,14 +3157,16 @@ main > section {
     font-variation-settings: 'wdth' 100;
   }
 
-  /* Optima Case Mobile */
-  .optima-story {
+  /* Optima & Flores Case Mobile */
+  .optima-story,
+  .flores-story {
     width: 100%;
     max-width: none;
     gap: 40px;
   }
 
-  .optima-highlighters {
+  .optima-highlighters,
+  .flores-highlighters {
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -3085,13 +3175,17 @@ main > section {
 
   .optima-highlighters .highlight-product,
   .optima-highlighters .highlight-task,
-  .optima-highlighters .highlight-responsibility {
+  .optima-highlighters .highlight-responsibility,
+  .flores-highlighters .highlight-product,
+  .flores-highlighters .highlight-task,
+  .flores-highlighters .highlight-result {
     grid-column: auto;
     grid-row: auto;
     width: 100%;
   }
 
-  .optima-page .kpi-section {
+  .optima-page .kpi-section,
+  .flores-page .kpi-section {
     display: flex;
     gap: 16px;
     width: calc(100% + 32px);
@@ -3110,11 +3204,13 @@ main > section {
     justify-content: flex-start;
   }
 
-  .optima-page .kpi-section::-webkit-scrollbar {
+  .optima-page .kpi-section::-webkit-scrollbar,
+  .flores-page .kpi-section::-webkit-scrollbar {
     display: none;
   }
 
-  .optima-page .kpi-card {
+  .optima-page .kpi-card,
+  .flores-page .kpi-card {
     flex: 0 0 300px;
     width: 300px;
     height: 215px;
@@ -3124,43 +3220,63 @@ main > section {
     box-sizing: border-box;
   }
 
-  .optima-page .kpi-metric {
+  .flores-page .kpi-card {
+    height: auto;
+    min-height: 239px;
+  }
+
+  .optima-page .kpi-metric,
+  .flores-page .kpi-metric {
     font-size: 36px;
     line-height: 1.3;
   }
 
-  .optima-page .kpi-label {
+  .optima-page .kpi-label,
+  .flores-page .kpi-label {
     font-size: 16px;
     line-height: 1.5;
   }
 
-  .optima-page .case-chapter {
+  .optima-page .case-chapter,
+  .flores-page .case-chapter {
     display: flex;
     flex-direction: column;
     gap: 20px;
     width: 100%;
   }
 
-  .optima-page .chapter-title {
+  .flores-page .case-chapter {
+    gap: 24px;
+  }
+
+  .optima-page .chapter-title,
+  .flores-page .chapter-title {
     font: var(--text-sm-h2);
     font-variation-settings: 'wdth' 105;
   }
 
-  .optima-page .chapter-content {
+  .optima-page .chapter-content,
+  .flores-page .chapter-content {
     display: flex;
     flex-direction: column;
     gap: 16px;
     width: 100%;
   }
 
-  .optima-page .chapter-text {
+  .optima-page .chapter-text,
+  .flores-page .chapter-text {
     font: var(--text-sm-body-regular);
     font-variation-settings: 'wdth' 100;
   }
 
+  .flores-page .chapter-sublabel {
+    font-size: 16px;
+  }
+
   .optima-page .chapter-layout-img-text .chapter-content,
   .optima-page .chapter-layout-text-img .chapter-content,
-  .optima-page .chapter-layout-banner .chapter-content {
+  .optima-page .chapter-layout-banner .chapter-content,
+  .flores-page .chapter-layout-banner .chapter-content {
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -3172,7 +3288,8 @@ main > section {
   }
 
   .optima-page .chapter-img-wrap,
-  .optima-page .chapter-banner-wrap {
+  .optima-page .chapter-banner-wrap,
+  .flores-page .chapter-banner-wrap {
     width: 100%;
     aspect-ratio: 300 / 180;
     height: auto;
@@ -3513,7 +3630,8 @@ main > section {
   }
 
   .skills-grid,
-  .optima-page .kpi-section {
+  .optima-page .kpi-section,
+  .flores-page .kpi-section {
     width: calc(100% + 40px);
     margin-left: -20px;
     margin-right: -20px;
@@ -3664,6 +3782,10 @@ main > section {
   }
 
   .desktop-break {
+    display: none;
+  }
+
+  body.flores-page .scase-banner-card .case-content {
     display: none;
   }
 

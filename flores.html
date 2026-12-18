@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Flores Hub: архитектура B2B-платформы, сценарии поставок и UI-кит на MUI. Кейс UX/UI дизайнера Александра Белоглазкина.">
+    <title>Flores Hub — Александр Белоглазкин</title>
+    <link rel="preload" href="fonts/TikTokSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/flores-hub-poster.webp" as="image" type="image/webp" fetchpriority="high">
+    <link rel="stylesheet" href="style.css?v=20261217-1">
+    <link rel="icon" href="favicon.ico?v=3" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=3">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png?v=3">
+</head>
+<body class="scase-page flores-page">
+    <!-- TOPNAV HEADER -->
+    <header id="header" class="header-wrapper">
+        <div class="container top-nav">
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.svg" alt="АБ" class="logo-img" width="47" height="23">
+            </a>
+
+            <nav class="actions-menu desktop-only" aria-label="Основное меню">
+                <a href="index.html" class="nav-link" data-token="menu/item4">Главная</a>
+                <a href="works.html" class="nav-link" data-token="menu/item5">Все работы</a>
+                <a href="assets/cv-alexander-beloglazkin.pdf" class="nav-link highlight" target="_blank" data-token="menu/resume">Скачать резюме</a>
+            </nav>
+
+            <div class="contacts">
+                <a href="mailto:alex.beloglazkin@gmail.com" class="contact-item">
+                    <span class="contact-text" data-token="contact/mail-label">Почта</span>
+                    <img src="assets/images/mail.svg" alt="Mail" width="20" height="20">
+                </a>
+                <a href="https://t.me/alnat2" class="contact-item" target="_blank">
+                    <span class="contact-text" data-token="contact/telegram-label">Телеграм</span>
+                    <img src="assets/images/telegram.svg" alt="Telegram" width="20" height="20">
+                </a>
+            </div>
+
+            <button class="hamburger" aria-label="Открыть меню" aria-controls="mobile-menu" aria-expanded="false">
+                <svg class="menu-icon-animated" width="36" height="29" viewBox="0 0 36 29" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path class="top-line" d="M34.5 1 L1.5 1" stroke="#E1E1E1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="middle-line" d="M34.5 14.2 L12.5 14.2" stroke="#E1E1E1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="bottom-line" d="M27 27.2 L1 27.2" stroke="#E1E1E1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div class="mobile-menu-overlay" id="mobile-menu" inert>
+        <nav class="mobile-nav" aria-label="Мобильное меню">
+            <a href="index.html" class="nav-link" data-token="menu/item4">Главная</a>
+            <a href="works.html" class="nav-link" data-token="menu/item5">Все работы</a>
+            <a href="assets/cv-alexander-beloglazkin.pdf" class="nav-link highlight" target="_blank" data-token="menu/resume">Скачать резюме</a>
+        </nav>
+        <div class="mobile-menu-contacts">
+            <a href="mailto:alex.beloglazkin@gmail.com" class="mobile-menu-contact">
+                <span data-token="contact/mail-label">Почта</span>
+                <img src="assets/images/mail.svg" alt="" aria-hidden="true" width="20" height="20">
+            </a>
+            <a href="https://t.me/alnat2" class="mobile-menu-contact" target="_blank">
+                <span data-token="contact/telegram-label">Телеграм</span>
+                <img src="assets/images/telegram.svg" alt="" aria-hidden="true" width="20" height="20">
+            </a>
+        </div>
+    </div>
+
+    <main>
+        <!-- SCASE HERO SECTION -->
+        <section class="scase-hero-section">
+            <div class="container scase-hero-container">
+                <div class="scase-hero-info">
+                    <div class="scase-hero-headers">
+                        <h1 class="scase-hero-title">Flores de Lujo S.A.</h1>
+                        <p class="scase-hero-subtitle">Крупный производитель и экспортер премиальных цветов из Эквадора</p>
+                    </div>
+
+                    <article class="case-card case-card-featured scase-banner-card flores-banner-card">
+                        <video class="case-bg case-bg-video" autoplay loop muted playsinline poster="assets/flores-hub-poster.webp" data-poster-desktop="assets/flores-hub-poster.webp" data-poster-mobile="assets/flores-hub-mobile-poster.webp" width="1240" height="450" aria-hidden="true">
+                            <source src="assets/flores-hub-hero-mobile.av1.mp4" type='video/mp4; codecs="av01.0.09M.08"' media="(max-width: 767px)">
+                            <source src="assets/flores-hub-hero-mobile.h264.mp4" type="video/mp4" media="(max-width: 767px)">
+                            <source src="assets/flores-hub-hero.av1.mp4" type='video/mp4; codecs="av01.0.09M.08"'>
+                            <source src="assets/flores-hub-hero.h264.mp4" type="video/mp4">
+                        </video>
+                        <div class="case-content">
+                            <div class="tags"></div>
+                            <div class="case-text">
+                                <h2>Flores Hub: как я собрал <br class="desktop-break">разрозненные экраны <br class="desktop-break">в единую логику поставок</h2>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- SHORT INFO CARD -->
+                    <div class="case-short-info">
+                        <div class="short-info-items">
+                            <div class="informer">
+                                <div class="informer-icon">
+                                    <img src="assets/images/icon-case-role.svg" alt="" aria-hidden="true" width="24" height="24">
+                                </div>
+                                <span class="informer-title">UX/UI дизайнер</span>
+                                <span class="informer-subtitle">Роль в проекте</span>
+                            </div>
+
+                            <div class="informer">
+                                <div class="informer-icon">
+                                    <img src="assets/images/icon-case-format.svg" alt="" aria-hidden="true" width="24" height="24">
+                                </div>
+                                <span class="informer-title">Проектная работа</span>
+                                <span class="informer-subtitle">Формат</span>
+                            </div>
+
+                            <div class="informer">
+                                <div class="informer-icon">
+                                    <img src="assets/images/icon-case-duration.svg" alt="" aria-hidden="true" width="24" height="24">
+                                </div>
+                                <span class="informer-title">4 месяца</span>
+                                <span class="informer-subtitle">Длительность проекта</span>
+                            </div>
+
+                            <div class="informer">
+                                <div class="informer-icon">
+                                    <img src="assets/images/icon-case-platform.svg" alt="" aria-hidden="true" width="24" height="24">
+                                </div>
+                                <span class="informer-title">Web</span>
+                                <span class="informer-subtitle">Платформа</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCASE STORY SECTION -->
+        <section class="scase-story-section flores-story-section">
+            <div class="container scase-story-container">
+                <div class="flores-story">
+                    <!-- HIGHLIGHTERS -->
+                    <div class="flores-highlighters">
+                        <div class="project-highlight highlight-product">
+                            <h2 class="highlight-title">Продукт:</h2>
+                            <div class="highlight-desc">
+                                <p>Flores Hub — внутренняя платформа компании Flores de Lujo S.A. для менеджеров по поставкам цветов. Она связывает регулярные контракты, справочники ферм и перевозчиков, базу клиентов и работу с заказами в единую цепочку: от условий контракта до решения по каждой плановой дате.</p>
+                            </div>
+                        </div>
+
+                        <div class="project-highlight highlight-task">
+                            <h2 class="highlight-title">Задача:</h2>
+                            <div class="highlight-desc">
+                                <p>Связать разрозненные модули общей логикой поставок, синхронизировать работу команды дизайнеров, проработать ключевые сценарии, собрать UI-кит и подготовить платформу к передаче в разработку.</p>
+                            </div>
+                        </div>
+
+                        <div class="project-highlight highlight-result">
+                            <h2 class="highlight-title">Результат:</h2>
+                            <div class="highlight-desc">
+                                <p>В разработку передана готовая к реализации версия продукта — модель сущностей и связей для четырёх модулей, прототипы шести ключевых сценариев и UI-кит на базе MUI с правилами применения.</p>
+                                <p>Flores Hub и Flores de Lujo S.A. — условные названия. Из-за NDA кейс описывает работу без внутренних данных и точных деталей реализации.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KPI SECTION -->
+                    <div class="kpi-section">
+                        <div class="kpi-card">
+                            <div class="kpi-card-top">
+                                <div class="kpi-icon-wrap">
+                                    <img src="assets/images/icon-kpi-components.svg" alt="" class="kpi-icon" aria-hidden="true" width="28" height="28" loading="lazy">
+                                </div>
+                                <div class="kpi-metric">50+</div>
+                            </div>
+                            <p class="kpi-label">базовых и составных компонентов создано в MUI UI-кит</p>
+                        </div>
+
+                        <div class="kpi-card">
+                            <div class="kpi-card-top">
+                                <div class="kpi-icon-wrap">
+                                    <img src="assets/images/icon-kpi-flow.svg" alt="" class="kpi-icon" aria-hidden="true" width="28" height="28" loading="lazy">
+                                </div>
+                                <div class="kpi-metric">6 из 6</div>
+                            </div>
+                            <p class="kpi-label">ключевых сценариев проработаны в прототипах и переданы в разработку</p>
+                        </div>
+
+                        <div class="kpi-card">
+                            <div class="kpi-card-top">
+                                <div class="kpi-icon-wrap">
+                                    <img src="assets/images/icon-kpi-screens.svg" alt="" class="kpi-icon" aria-hidden="true" width="28" height="28" loading="lazy">
+                                </div>
+                                <div class="kpi-metric">4 модуля</div>
+                            </div>
+                            <p class="kpi-label">связаны в единую цепочку вместо отдельных программ</p>
+                        </div>
+                    </div>
+
+                    <!-- CHAPTER 1: КОНТЕКСТ И ПРОБЛЕМА -->
+                    <article class="case-chapter chapter-text-only">
+                        <h2 class="chapter-title">Контекст и проблема</h2>
+                        <div class="chapter-content">
+                            <div class="chapter-text">
+                                <p>Компания поставляет цветы на международные рынки. Клиенты требуют точного соблюдения сорта, длины стебля, объёма и сроков, поэтому любая ошибка в учёте негативно влияет на бизнес.</p>
+                                <p>До Flores Hub поставки вели в нескольких несвязанных программах. Менеджер хранил условия контракта в одной таблице, сверял расписание вылетов в другой, а заказы оформлял вручную. Из-за этого названия сортов расходились, а изменения в поставках терялись между версиями файлов.</p>
+                                <p>Новая платформа должна была объединить четыре модуля:</p>
+                                <ul class="chapter-list chapter-accent-list">
+                                    <li><span class="highlight-bullet" aria-hidden="true">•</span><span>Контракты (Standing) — условия регулярных поставок: позиции, сорт, длина стебля, количество коробок, цена и изменения с будущей даты;</span></li>
+                                    <li><span class="highlight-bullet" aria-hidden="true">•</span><span>Фермы (Fincas) — фермы-поставщики и перевозчики: реквизиты, контакты, условия оплаты;</span></li>
+                                    <li><span class="highlight-bullet" aria-hidden="true">•</span><span>Клиенты (Clients) — база клиентов, контакты и теги;</span></li>
+                                    <li><span class="highlight-bullet" aria-hidden="true">•</span><span>Заказы (Pedidos) — работа с плановыми датами: подтверждение журнала вылетов, оформление заказа или пропуск даты.</span></li>
+                                </ul>
+                                <p>Над модулями параллельно работали четыре дизайнера, русско- и испаноязычные, в связке с владельцем проекта. Каждый развивал свой участок отдельно, поэтому похожие задачи решались по-разному, а связи между данными не складывались в единую картину.</p>
+                                <p>Интерфейс к тому же должен был работать на трёх языках с общей терминологией. В команде закрепилась смесь английских и испанских терминов (Standing, Fincas, Pedidos), типичная для цветочной логистики. Поэтому мы зафиксировали общий глоссарий: у каждой сущности появился однозначный эквивалент на английском, испанском и русском.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CHAPTER 2: ОТКУДА БЕРУТСЯ ДАТЫ ПОСТАВОК -->
+                    <article class="case-chapter chapter-layout-banner">
+                        <h2 class="chapter-title">Откуда берутся даты поставок</h2>
+                        <div class="chapter-content">
+                            <div class="chapter-banner-wrap">
+                                <picture>
+                                    <source media="(max-width: 767px)" srcset="assets/images/flores-architecture-mob.webp" width="656" height="400">
+                                    <source media="(min-width: 768px) and (max-width: 1279px)" srcset="assets/images/flores-architecture-tab.webp" width="1520" height="560">
+                                    <img src="assets/images/flores-architecture.webp" alt="Архитектура Flores Hub: справочники, контракт, календарь дат и заказы" class="chapter-banner-img" width="2480" height="900" loading="lazy">
+                                </picture>
+                            </div>
+                            <div class="chapter-text">
+                                <p>Я подключился, когда часть экранов уже была создана, а общей архитектуры ещё не было. Чтобы разобраться в процессе, я изучил текущие таблицы и старые инструменты учёта, а затем вместе с владельцем проекта разобрал всю цепочку поставок.</p>
+                                <p>При разборе регулярных поставок проявилась ключевая зависимость. Контракт задаёт сорт, объём и периодичность, поэтому даты поставок определяются его условиями. По каждой такой дате менеджер решает, оформить заказ или пропустить поставку. Значит, календарь заказов нельзя проектировать отдельно от контрактов: без них у дат нет источника.</p>
+                                <p>Я свёл существующие макеты в общую карту платформы и отметил дублирования и противоречия между модулями. На карте было наглядно видно, как одни и те же данные по-разному трактуются в соседних разделах. Я показал эти расхождения владельцу проекта и команде, и мы договорились приостановить отрисовку макетов, чтобы сначала зафиксировать общую модель.</p>
+                                <p>Так сложилась базовая архитектура продукта: справочники → контракт → календарь плановых дат → заказ.</p>
+                                <ul class="chapter-list chapter-accent-list">
+                                    <li><span class="highlight-bullet" aria-hidden="true">•</span><span>Справочники хранят данные о фермах, перевозчиках, клиентах и сортах.</span></li>
+                                    <li><span class="highlight-bullet" aria-hidden="true">•</span><span>Контракт задаёт условия и периодичность поставки.</span></li>
+                                    <li><span class="highlight-bullet" aria-hidden="true">•</span><span>Календарь автоматически формирует плановые даты на основе контракта.</span></li>
+                                    <li><span class="highlight-bullet" aria-hidden="true">•</span><span>В разделе Заказы менеджер отрабатывает конкретную дату: подтверждает журнал вылетов, оформляет заказ или пропускает поставку.</span></li>
+                                </ul>
+                                <p>Справочник сортов я выделил в отдельную сущность. В трёх линейках около сотни позиций, сорт выбирают из справочника, поэтому названия не расходятся между модулями и языками.</p>
+                                <p>Модель строилась на связях между сущностями. Часть готовых макетов пришлось переделать: локальные решения дублировали условия поставки в разных разделах.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CHAPTER 3: КЛЮЧЕВЫЕ ПРОДУКТОВЫЕ РЕШЕНИЯ -->
+                    <article class="case-chapter chapter-layout-banner chapter-decisions">
+                        <h2 class="chapter-title">Ключевые продуктовые решения</h2>
+                        <div class="chapter-content">
+                            <div class="chapter-banner-wrap">
+                                <picture>
+                                    <source media="(max-width: 767px)" srcset="assets/images/flores-contract-mob.webp" width="656" height="400">
+                                    <source media="(min-width: 768px) and (max-width: 1279px)" srcset="assets/images/flores-contract-tab.webp" width="1520" height="560">
+                                    <img src="assets/images/flores-contract.webp" alt="Контракт FL-2026-089: статусы позиций и изменения с будущей даты" class="chapter-banner-img" width="2480" height="900" loading="lazy">
+                                </picture>
+                            </div>
+                            <div class="chapter-text">
+                                <p>Справочники ферм, перевозчиков, клиентов и тегов мы привели к общему паттерну карточек и форм. Основное внимание было сосредоточено на двух самых сложных узлах цепочки: изменениях в контракте и отработке плановой даты.</p>
+                                <p>Полноценного юзабилити-тестирования с менеджерами на этом этапе не было. Сценарии и прототипы проверяли на регулярных рабочих сессиях с владельцем проекта и сверяли с реальными кейсами поставок.</p>
+                                <p>1. Изменения в контракте с будущей даты</p>
+                                <p>В регулярных поставках условия меняются заранее: например, позицию нужно добавить или деактивировать с определённого числа. Задача была в том, чтобы менеджер не путал текущие условия с запланированными и случайно не затронул уже оформленные заказы.</p>
+                                <p>Я предложил оставлять позицию активной до указанной даты и выводить прямо в строке явный статус и дату будущего изменения. Альтернативы — отдельную вкладку «Запланированные изменения» и полное версионирование контракта — мы отклонили. При плотной работе с таблицей менеджеру важно видеть будущую правку рядом с нужной позицией, без переключения экранов.</p>
+                                <p>Прошлые и текущие заказы при этом не меняются, а календарь учитывает правку только с нужного числа. До этой даты изменение можно отменить или скорректировать. Дату перехода календарь помечает индикатором, чтобы менеджер сразу видел, что с этого числа условия поставки обновились.</p>
+                            </div>
+                        </div>
+
+                        <div class="chapter-content">
+                            <div class="chapter-banner-wrap">
+                                <picture>
+                                    <source media="(max-width: 767px)" srcset="assets/images/flores-calendar-mob.webp" width="656" height="400">
+                                    <source media="(min-width: 768px) and (max-width: 1279px)" srcset="assets/images/flores-calendar-tab.webp" width="1520" height="560">
+                                    <img src="assets/images/flores-calendar.webp" alt="Календарь поставок — Май 2026: четыре статуса дат и оформление заказа" class="chapter-banner-img" width="2480" height="900" loading="lazy">
+                                </picture>
+                            </div>
+                            <div class="chapter-text">
+                                <p>2. Работа с плановой датой: заказ или пропуск</p>
+                                <p>По каждой дате из календаря менеджер выбирает один из двух путей: подтвердить журнал вылетов и оформить заказ либо пропустить поставку.</p>
+                                <p>Журнал вылетов — это расписание грузовых авиарейсов с доступными слотами под отправку цветов. Без его подтверждения поставку нельзя зафиксировать. В интерфейсе действие и статус сокращены до «Подтвердить вылет» и «Вылет подтверждён».</p>
+                                <p>Для пропуска я заложил правило: он затрагивает только конкретную дату и не меняет условия контракта, следующие поставки формируются по расписанию. Действие обратимо до дедлайна отправки. Если ситуация изменилась, менеджер может вернуть дату в работу и оформить заказ.</p>
+                                <p>В календаре все четыре состояния даты («Плановая», «Вылет подтверждён», «Заказ оформлен», «Пропущена») различаются цветом и статусом. Так менеджер с первого взгляда видит, какие даты ещё ждут решения.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CHAPTER 4: КООРДИНАЦИЯ КОМАНДЫ И ДИЗАЙН-СИСТЕМА -->
+                    <article class="case-chapter chapter-layout-banner">
+                        <h2 class="chapter-title">Координация команды и дизайн-система</h2>
+                        <div class="chapter-content">
+                            <div class="chapter-banner-wrap">
+                                <picture>
+                                    <source media="(max-width: 767px)" srcset="assets/images/flores-i18n-mob.webp" width="656" height="400">
+                                    <source media="(min-width: 768px) and (max-width: 1279px)" srcset="assets/images/flores-i18n-tab.webp" width="1520" height="560">
+                                    <img src="assets/images/flores-i18n.webp" alt="Сравнение интерфейса на английском, испанском и русском языках" class="chapter-banner-img" width="2480" height="900" loading="lazy">
+                                </picture>
+                            </div>
+                            <div class="chapter-text">
+                                <p>Я взял на себя координацию дизайн-решений и архитектуры платформы. Коллеги выносили макеты на обсуждение, а я сверял их с картой сущностей: каждое решение должно было укладываться в общую логику.</p>
+                                <p>Вместо тотальной унификации мы приняли простое правило: сущности, статусы и повторяющиеся паттерны едины во всех модулях и на всех трёх языках, локальные различия остаются там, где их требует сценарий.</p>
+                                <p>Например, редактирование карточки и добавление позиций в разных модулях изначально решали по-разному: где-то через отдельную страницу, где-то через модальное окно. Мы сверили подходы со сценариями и закрепили два паттерна. Для быстрых правок в справочниках оставили боковую панель, а для создания контракта и работы с заказом — полноэкранный режим, где таблица позиций и контекст даты видны одновременно.</p>
+                                <h3 class="chapter-sublabel">Адаптация под три языка</h3>
+                                <p>Подписи действий, статусы и заголовки колонок на русском и испанском заметно длиннее английских. Чтобы вёрстка не ломалась при переключении языка, мы отказались от фиксированной ширины кнопок, табов и статус-бейджей, задали правила переноса и обрезки текста в таблицах и проверяли ключевые экраны сразу на самом длинном варианте перевода.</p>
+                                <h3 class="chapter-sublabel">Переход с shadcn на MUI</h3>
+                                <p>Первый UI-кит мы собрали на базе shadcn. У меня был опыт работы с ним на предыдущих проектах, и это помогло быстро привести разрозненные макеты к общей системе ещё до подключения разработки.</p>
+                                <p>Разработчики пришли со своим стеком на MUI. Логику экранов менять не пришлось: я пересобрал UI-кит под компоненты, состояния и нейминг MUI, сверил спецификации с возможностями библиотеки и отделил стандартное поведение от локальных исключений.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CHAPTER 5: ПЕРЕДАЧА В РАЗРАБОТКУ И РЕЗУЛЬТАТ -->
+                    <article class="case-chapter chapter-text-only">
+                        <h2 class="chapter-title">Передача в разработку и результат</h2>
+                        <div class="chapter-content">
+                            <div class="chapter-text">
+                                <p>Проект был ограничен сроком контракта, а разработка подключилась уже по ходу работы, поэтому часть решений пришлось адаптировать под появившийся технический контекст.</p>
+                                <p>В разработку передали связанный пакет материалов:</p>
+                                <ul class="chapter-list chapter-accent-list">
+                                    <li><span class="highlight-bullet" aria-hidden="true">•</span><span>карту модулей и модель сущностей и связей;</span></li>
+                                    <li><span class="highlight-bullet" aria-hidden="true">•</span><span>прототипы шести ключевых сценариев (создание контракта, правки с будущей даты, ведение справочников ферм и клиентов, оформление заказа и пропуск даты) и правила работы по четырём модулям;</span></li>
+                                    <li><span class="highlight-bullet" aria-hidden="true">•</span><span>UI-кит на базе MUI с вариантами, состояниями и правилами применения: более 50 базовых и составных компонентов, включая единый паттерн таблиц, фильтров и статусов для всех модулей;</span></li>
+                                    <li><span class="highlight-bullet" aria-hidden="true">•</span><span>единую терминологию сущностей, действий и состояний на трёх языках.</span></li>
+                                </ul>
+                                <p>Продукт в продакшене я не видел, поэтому не могу оценить бизнес-эффект или пользовательские метрики. Результатом этого этапа стала согласованная архитектура платформы и готовая к реализации база.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CHAPTER 6: РЕФЛЕКСИЯ -->
+                    <article class="case-chapter chapter-text-only">
+                        <h2 class="chapter-title">Рефлексия</h2>
+                        <div class="chapter-content">
+                            <div class="chapter-text">
+                                <p>Если бы я снова подключался к проекту в момент, когда экраны уже рисуются параллельно, я бы сначала зафиксировал модель сущностей и цепочку «контракт → календарь → заказ» в нейтральных вайрфреймах. Детальную отрисовку и сборку UI-кита начинал бы только после этого.</p>
+                                <p>Ещё я бы заранее согласовал с командой базовый каркас для ранних прототипов, не привязанный к конкретной библиотеке компонентов. А после подключения разработчиков сначала проверил бы выбранный UI-стек на одном сквозном сценарии и только потом масштабировал.</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER / CONTACTS -->
+    <footer id="contact" class="contact-section">
+        <img src="assets/images/contact-glowing.svg" alt="" class="contact-glowing" aria-hidden="true" width="1280" height="1140" loading="lazy">
+        <img src="assets/images/texturegroup.svg" alt="" class="contact-texture" aria-hidden="true" width="730" height="495" loading="lazy">
+        <div class="contact-content">
+            <div class="contact-left">
+                <h2 data-token="cta/title">Открыт к предложениям</h2>
+                <p data-token="cta/description">Рассматриваю постоянную работу в команде. Буду рад обсудить роль, задачи и то, как могу быть полезен.</p>
+            </div>
+            <div class="contact-right">
+                <h3 data-token="contacts/title">Контакты</h3>
+                <div class="contact-list">
+                    <div class="contact-list-item">
+                        <span data-token="email/label">Email</span>
+                        <a href="mailto:alex.beloglazkin@gmail.com" data-token="email/value">alex.beloglazkin@gmail.com</a>
+                    </div>
+                    <div class="contact-list-item">
+                        <span data-token="telegram/label">Telegram</span>
+                        <a href="https://t.me/alnat2" target="_blank" data-token="telegram/value">@alnat2</a>
+                    </div>
+                    <div class="contact-list-item">
+                        <span data-token="phone/label">Телефон</span>
+                        <a href="tel:+79202809962" data-token="phone/value">+7 (920) 280-99-62</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span data-token="copyright"><span class="footer-copy-name">© 2026 Александр Белоглазкин</span><span class="footer-copy-role"> — UX/UI дизайнер</span></span>
+            <nav class="footer-nav" aria-label="Навигация в подвале">
+                <a href="works.html" data-token="menu/item1">Работы</a>
+                <a href="index.html#experience" data-token="menu/item2">Опыт</a>
+                <a href="index.html#skills" data-token="menu/item3">Навыки</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="script.js?v=20261217-1"></script>
+</body>
+</html>

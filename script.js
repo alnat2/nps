@@ -127,4 +127,37 @@ document.addEventListener('DOMContentLoaded', () => {
             observer.observe(section);
         });
     }
+
+    // 4. Hero video breakpoint poster sync & reduced-motion handling
+    const heroVideos = document.querySelectorAll('.case-bg-video');
+    if (heroVideos.length > 0) {
+        const mobileVideoMQ = window.matchMedia('(max-width: 767px)');
+        const reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        const syncHeroVideoPoster = (shouldReload = false) => {
+            heroVideos.forEach((video) => {
+                const targetPoster = mobileVideoMQ.matches
+                    ? video.dataset.posterMobile
+                    : video.dataset.posterDesktop;
+                if (targetPoster && video.getAttribute('poster') !== targetPoster) {
+                    video.setAttribute('poster', targetPoster);
+                }
+                if (shouldReload && !reducedMotionMQ.matches) {
+                    video.load();
+                    video.play().catch(() => {});
+                }
+            });
+        };
+
+        syncHeroVideoPoster(false);
+        mobileVideoMQ.addEventListener('change', () => syncHeroVideoPoster(true));
+
+        if (reducedMotionMQ.matches) {
+            heroVideos.forEach((video) => {
+                video.removeAttribute('autoplay');
+                video.pause();
+                video.currentTime = 0;
+            });
+        }
+    }
 });
