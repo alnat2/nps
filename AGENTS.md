@@ -12,6 +12,7 @@
 
 ## Figma и контент
 
+- **Основной файл Figma проекта:** [site (Figma)](https://www.figma.com/design/EjqAfVN8wBAO2MNtGeGGK6/site?node-id=0-1&t=cF444zhtpYBVB6yi-1) (file key: `EjqAfVN8wBAO2MNtGeGGK6`).
 - Актуальный Figma — источник визуальной истины; Figma text variables — источник контента.
 - Desktop design задаёт canonical content, порядок и mapping. Tablet/mobile — адаптации, если Figma явно не задаёт breakpoint-specific content.
 - Не используй `utils/content/token.json` или другой intermediate store как альтернативный источник текста.
