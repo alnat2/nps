@@ -5,8 +5,17 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!ctx) return;
 
   const PARTICLE_COUNT = 250;
+  const ALPHA_BUCKETS = 20;
+  const FILL_STYLES = Array.from(
+    { length: ALPHA_BUCKETS + 1 },
+    (_, i) => `rgba(255, 249, 246, ${(i / ALPHA_BUCKETS).toFixed(2)})`
+  );
+  const TWO_PI = Math.PI * 2;
+  const buckets = Array.from({ length: ALPHA_BUCKETS + 1 }, () => []);
+
   const desktopMQ = window.matchMedia('(min-width: 1025px)');
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let prefersReducedMotion = reducedMotionMQ.matches;
 
   const particles = [];
   let logicalWidth = 0;
@@ -14,6 +23,10 @@ document.addEventListener('DOMContentLoaded', () => {
   let CENTER_X = 0;
   let CENTER_Y = 0;
   let MAX_RADIUS = 0;
+  let MAX_RADIUS_SQ = 0;
+  let FADE_START = 0;
+  let FADE_START_SQ = 0;
+  let FADE_RANGE_INV = 0;
   let animationId = null;
   let isCanvasVisible = false;
   let resizeTimer = null;
@@ -24,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     reset() {
-      const angle = Math.random() * Math.PI * 2;
+      const angle = Math.random() * TWO_PI;
       // Распределяем новые частицы ближе к центру
       const radius = Math.sqrt(Math.random()) * MAX_RADIUS * 0.7;
 
@@ -33,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Мягкое случайное движение
       const speed = 0.1 + Math.random() * 0.3;
-      const direction = Math.random() * Math.PI * 2;
+      const direction = Math.random() * TWO_PI;
       this.vx = Math.cos(direction) * speed;
       this.vy = Math.sin(direction) * speed;
 
@@ -43,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Пульсация прозрачности
       this.baseAlpha = 0.1 + Math.random() * 0.5;
       this.pulseSpeed = 0.01 + Math.random() * 0.02;
-      this.angle = Math.random() * Math.PI * 2;
+      this.angle = Math.random() * TWO_PI;
     }
 
     update() {
@@ -53,36 +66,58 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const dx = this.x - CENTER_X;
       const dy = this.y - CENTER_Y;
-      const distance = Math.sqrt(dx * dx + dy * dy);
+      const distSq = dx * dx + dy * dy;
 
       // Если частица улетает за границу "мягкого" круга, перерождаем её
-      if (distance > MAX_RADIUS) {
+      if (distSq > MAX_RADIUS_SQ) {
         this.reset();
       }
     }
 
-    draw() {
+    computeBucket() {
       const dx = this.x - CENTER_X;
       const dy = this.y - CENTER_Y;
-      const distance = Math.sqrt(dx * dx + dy * dy);
+      const distSq = dx * dx + dy * dy;
 
       // Плавное затухание от середины к краю
-      const fadeStart = MAX_RADIUS * 0.4;
       let distanceFade = 1;
-      if (distance > fadeStart) {
-        distanceFade = 1 - (distance - fadeStart) / (MAX_RADIUS - fadeStart);
+      if (distSq > FADE_START_SQ) {
+        distanceFade = 1 - (Math.sqrt(distSq) - FADE_START) * FADE_RANGE_INV;
       }
 
       const currentAlpha = this.baseAlpha + Math.sin(this.angle) * 0.2;
       // Итоговая прозрачность с учетом отдаления от центра
-      const alpha = Math.max(0, Math.min(1, currentAlpha * distanceFade));
+      const alpha = currentAlpha * distanceFade;
+      if (alpha <= 0) return 0;
+      const clamped = alpha >= 1 ? 1 : alpha;
+      return Math.round(clamped * ALPHA_BUCKETS);
+    }
+  }
 
-      if (alpha > 0) {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 249, 246, ${alpha})`;
-        ctx.fill();
+  function renderParticles() {
+    ctx.clearRect(0, 0, logicalWidth, logicalHeight);
+
+    for (let i = 1; i <= ALPHA_BUCKETS; i++) {
+      buckets[i].length = 0;
+    }
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const bucket = p.computeBucket();
+      if (bucket > 0) buckets[bucket].push(p);
+    }
+
+    for (let b = 1; b <= ALPHA_BUCKETS; b++) {
+      const list = buckets[b];
+      if (list.length === 0) continue;
+      ctx.beginPath();
+      ctx.fillStyle = FILL_STYLES[b];
+      for (let i = 0; i < list.length; i++) {
+        const p = list[i];
+        ctx.moveTo(p.x + p.size, p.y);
+        ctx.arc(p.x, p.y, p.size, 0, TWO_PI);
       }
+      ctx.fill();
     }
   }
 
@@ -108,6 +143,10 @@ document.addEventListener('DOMContentLoaded', () => {
     CENTER_Y = height / 2;
     // Радиус, на котором частицы полностью исчезают
     MAX_RADIUS = Math.min(CENTER_X, CENTER_Y) * 1.1;
+    MAX_RADIUS_SQ = MAX_RADIUS * MAX_RADIUS;
+    FADE_START = MAX_RADIUS * 0.4;
+    FADE_START_SQ = FADE_START * FADE_START;
+    FADE_RANGE_INV = MAX_RADIUS > FADE_START ? 1 / (MAX_RADIUS - FADE_START) : 0;
 
     if (particles.length > 0) {
       if (prevRadius === 0) {
@@ -137,20 +176,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function drawStaticFrame() {
     if (MAX_RADIUS <= 0) return;
-    ctx.clearRect(0, 0, logicalWidth, logicalHeight);
-    for (const particle of particles) {
-      particle.draw();
-    }
+    renderParticles();
   }
 
   function animate() {
-    ctx.clearRect(0, 0, logicalWidth, logicalHeight);
-
-    for (const particle of particles) {
-      particle.update();
-      particle.draw();
+    for (let i = 0; i < particles.length; i++) {
+      particles[i].update();
     }
-
+    renderParticles();
     animationId = requestAnimationFrame(animate);
   }
 
@@ -162,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function syncPlayback() {
-    if (!desktopMQ.matches) {
+    if (!desktopMQ.matches || document.hidden) {
       stopAnimation();
       return;
     }
@@ -195,6 +228,15 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   desktopMQ.addEventListener('change', () => {
+    syncPlayback();
+  });
+
+  reducedMotionMQ.addEventListener('change', (e) => {
+    prefersReducedMotion = e.matches;
+    syncPlayback();
+  });
+
+  document.addEventListener('visibilitychange', () => {
     syncPlayback();
   });
 
