@@ -7,10 +7,11 @@ const puppeteer = require('puppeteer');
     executablePath: getChromePath(),
     args: ['--no-sandbox', '--disable-setuid-sandbox'],
   });
+  const { server, url } = await startStaticServer();
   const page = await browser.newPage();
   await page.setViewport({ width: 1440, height: 1332, deviceScaleFactor: 1 });
-  await page.goto('http://127.0.0.1:8765/?v=cases-desktop', {
-    waitUntil: 'networkidle0',
+  await page.goto(`${url}/?v=cases-desktop`, {
+    waitUntil: 'networkidle2',
   });
 
   const metrics = await page.evaluate(() => {
@@ -36,12 +37,12 @@ const puppeteer = require('puppeteer');
       sectionTitle: rectFor('.case-section .section-title'),
       sectionLink: rectFor('.case-section .section-link'),
       casesGrid: rectFor('.cases-grid'),
-      firstCard: rectFor('.case-card:not(.card-small)'),
-      secondCard: rectFor('.case-card.card-small'),
-      firstTags: rectFor('.case-card:not(.card-small) .tags'),
-      secondTags: rectFor('.case-card.card-small .tags'),
-      firstButton: rectFor('.case-card:not(.card-small) .case-btn'),
-      secondButton: rectFor('.case-card.card-small .case-btn'),
+      firstCard: rectFor('.cases-grid .case-card:nth-child(1)'),
+      secondCard: rectFor('.cases-grid .case-card:nth-child(2)'),
+      firstTags: rectFor('.cases-grid .case-card:nth-child(1) .tags'),
+      secondTags: rectFor('.cases-grid .case-card:nth-child(2) .tags'),
+      firstButton: rectFor('.cases-grid .case-card:nth-child(1) .case-btn'),
+      secondButton: rectFor('.cases-grid .case-card:nth-child(2) .case-btn'),
     };
   });
 
@@ -56,4 +57,5 @@ const puppeteer = require('puppeteer');
   );
 
   await browser.close();
+  server.close();
 })();

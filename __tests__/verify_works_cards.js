@@ -31,23 +31,17 @@ async function main() {
         const desc = c.querySelector('p') ? c.querySelector('p').innerText.trim() : '';
         const tags = Array.from(c.querySelectorAll('.tag')).map(t => t.innerText.trim());
         const link = c.querySelector('.case-btn') ? c.querySelector('.case-btn').getAttribute('href') : '';
-        const desktopImg = c.querySelector('.case-bg-desktop');
-        const mobileImg = c.querySelector('.case-bg-mobile');
+        const bgImg = c.querySelector('.case-bg img');
         return {
           rect: { width: r.width, height: r.height, x: r.x, y: r.y },
           title,
           desc,
           tags,
           link,
-          desktopImg: desktopImg ? {
-            src: desktopImg.src.split('/').pop(),
-            displayed: window.getComputedStyle(desktopImg).display !== 'none',
-            naturalWidth: desktopImg.naturalWidth,
-            naturalHeight: desktopImg.naturalHeight
-          } : null,
-          mobileImg: mobileImg ? {
-            src: mobileImg.src.split('/').pop(),
-            displayed: window.getComputedStyle(mobileImg).display !== 'none'
+          img: bgImg ? {
+            src: (bgImg.currentSrc || bgImg.src).split('/').pop(),
+            naturalWidth: bgImg.naturalWidth,
+            naturalHeight: bgImg.naturalHeight
           } : null
         };
       })
@@ -67,13 +61,12 @@ async function main() {
     return {
       cards: cards.map(c => {
         const r = c.getBoundingClientRect();
-        const desktopImg = c.querySelector('.case-bg-desktop');
-        const mobileImg = c.querySelector('.case-bg-mobile');
+        const bgImg = c.querySelector('.case-bg img');
         return {
           rect: { width: r.width, height: r.height },
-          desktopImgDisplayed: desktopImg ? window.getComputedStyle(desktopImg).display !== 'none' : false,
-          mobileImgDisplayed: mobileImg ? window.getComputedStyle(mobileImg).display !== 'none' : false,
-          mobileImgSrc: mobileImg ? mobileImg.src.split('/').pop() : ''
+          imgSrc: bgImg ? (bgImg.currentSrc || bgImg.src).split('/').pop() : '',
+          naturalWidth: bgImg ? bgImg.naturalWidth : 0,
+          naturalHeight: bgImg ? bgImg.naturalHeight : 0
         };
       })
     };
@@ -92,20 +85,18 @@ async function main() {
     return {
       cards: cards.map(c => {
         const r = c.getBoundingClientRect();
-        const desktopImg = c.querySelector('.case-bg-desktop');
-        const mobileImg = c.querySelector('.case-bg-mobile');
+        const bgImg = c.querySelector('.case-bg img');
         return {
           rect: { width: r.width, height: r.height },
-          desktopImgDisplayed: desktopImg ? window.getComputedStyle(desktopImg).display !== 'none' : false,
-          mobileImgDisplayed: mobileImg ? window.getComputedStyle(mobileImg).display !== 'none' : false,
-          mobileImgSrc: mobileImg ? mobileImg.src.split('/').pop() : ''
+          imgSrc: bgImg ? (bgImg.currentSrc || bgImg.src).split('/').pop() : '',
+          naturalWidth: bgImg ? bgImg.naturalWidth : 0,
+          naturalHeight: bgImg ? bgImg.naturalHeight : 0
         };
       })
     };
   });
 
   await browser.close();
-  server.close();
   server.close();
 
   console.log(JSON.stringify({ desktopMetrics, tabletMetrics, mobileMetrics }, null, 2));

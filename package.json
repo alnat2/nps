@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "check:js": "node --check script.js && node --check particles.js",
+    "check:js": "sh -c 'for f in script.js particles.js __tests__/*.js; do node --check \"$f\" || exit 1; done'",
     "check:html": "python3 -c \"from html.parser import HTMLParser; v={'meta','link','img','br','hr','input','source','area','base','col','embed','param','track','wbr'}; [((p:=type('P',(HTMLParser,),{'__init__':lambda s:(HTMLParser.__init__(s),setattr(s,'st',[]),setattr(s,'er',[]))[0],'handle_starttag':lambda s,t,a:s.st.append(t.lower()) if t.lower() not in v else None,'handle_endtag':lambda s,t:s.st.pop() if s.st and s.st[-1]==t.lower() else (s.er.append(t) if t.lower() not in v else None)})()),p.feed(open(f,encoding='utf-8').read()),(_ for _ in ()).throw(AssertionError((f,p.er,p.st))) if p.er or p.st else print('OK',f)) for f in ['index.html','works.html','cpro.html','optima.html','flores.html']]\"",
     "verify": "node __tests__/verify_site.js"
   },

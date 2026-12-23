@@ -2,10 +2,11 @@ const { getChromePath, startStaticServer } = require("./helpers");
 const puppeteer = require('puppeteer');
 
 (async () => {
-  const browser = await puppeteer.launch({ headless: 'new' });
+  const { server, url } = await startStaticServer();
+  const browser = await puppeteer.launch({ headless: 'new', executablePath: getChromePath() });
   const page = await browser.newPage();
   await page.setViewport({ width: 360, height: 726 });
-  await page.goto('http://127.0.0.1:8000/index.html');
+  await page.goto(`${url}/index.html`);
 
   const data = await page.evaluate(() => {
     function getInfo(selector) {
@@ -43,4 +44,5 @@ const puppeteer = require('puppeteer');
 
   console.log(JSON.stringify(data, null, 2));
   await browser.close();
+  server.close();
 })();

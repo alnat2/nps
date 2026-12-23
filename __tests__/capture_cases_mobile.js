@@ -7,10 +7,11 @@ const puppeteer = require('puppeteer');
     executablePath: getChromePath(),
     args: ['--no-sandbox', '--disable-setuid-sandbox'],
   });
+  const { server, url } = await startStaticServer();
   const page = await browser.newPage();
   await page.setViewport({ width: 360, height: 1694, deviceScaleFactor: 1, isMobile: true });
-  await page.goto('http://127.0.0.1:8765/?v=cases-mobile-3', {
-    waitUntil: 'networkidle0',
+  await page.goto(`${url}/?v=cases-mobile-3`, {
+    waitUntil: 'networkidle2',
   });
 
   const metrics = await page.evaluate(() => {
@@ -34,12 +35,12 @@ const puppeteer = require('puppeteer');
       caseSection: rectFor('.case-section'),
       sectionHeader: rectFor('.case-section .section-header'),
       sectionTitle: rectFor('.case-section .section-title'),
-      sectionLink: rectFor('.case-section .case-section-link-mobile'),
+      sectionLink: rectFor('.case-section .section-link'),
       casesGrid: rectFor('.cases-grid'),
-      firstCard: rectFor('.case-card:not(.card-small)'),
-      secondCard: rectFor('.case-card.card-small'),
-      firstButton: rectFor('.case-card:not(.card-small) .case-btn'),
-      secondButton: rectFor('.case-card.card-small .case-btn'),
+      firstCard: rectFor('.cases-grid .case-card:nth-child(1)'),
+      secondCard: rectFor('.cases-grid .case-card:nth-child(2)'),
+      firstButton: rectFor('.cases-grid .case-card:nth-child(1) .case-btn'),
+      secondButton: rectFor('.cases-grid .case-card:nth-child(2) .case-btn'),
     };
   });
 
@@ -54,4 +55,5 @@ const puppeteer = require('puppeteer');
   );
 
   await browser.close();
+  server.close();
 })();

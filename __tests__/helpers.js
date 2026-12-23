@@ -43,8 +43,9 @@ function getLaunchOptions() {
 function startStaticServer(rootDir = path.resolve(__dirname, '..')) {
   const server = http.createServer((req, res) => {
     const reqPath = decodeURIComponent((req.url || '/').split('?')[0]);
-    const filePath = path.join(rootDir, reqPath === '/' ? 'index.html' : reqPath);
-    if (!filePath.startsWith(rootDir) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+    const filePath = path.resolve(rootDir, '.' + (reqPath === '/' ? '/index.html' : reqPath));
+    const rel = path.relative(rootDir, filePath);
+    if (rel.startsWith('..') || path.isAbsolute(rel) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
       res.writeHead(404);
       res.end('Not found');
       return;

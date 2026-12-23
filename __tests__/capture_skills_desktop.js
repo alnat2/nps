@@ -7,10 +7,11 @@ const puppeteer = require('puppeteer');
     executablePath: getChromePath(),
     args: ['--no-sandbox', '--disable-setuid-sandbox'],
   });
+  const { server, url } = await startStaticServer();
   const page = await browser.newPage();
   await page.setViewport({ width: 1440, height: 3197, deviceScaleFactor: 1 });
-  await page.goto('http://127.0.0.1:8765/?v=skills-shadow-blend', {
-    waitUntil: 'networkidle0',
+  await page.goto(`${url}/?v=skills-shadow-blend`, {
+    waitUntil: 'networkidle2',
   });
 
   const metrics = await page.evaluate(() => {
@@ -55,4 +56,5 @@ const puppeteer = require('puppeteer');
   );
 
   await browser.close();
+  server.close();
 })();
