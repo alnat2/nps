@@ -3986,7 +3986,8 @@ main > section {
   }
 
   .job-desc strong {
-    font: var(--text-sm-body-strong);
+    font: var(--text-sm-label);
+    font-variation-settings: 'wdth' 103;
   }
 
   .contact-left p {
