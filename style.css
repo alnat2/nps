@@ -26,9 +26,7 @@
   --text-sm-h3-light: 300 24px/1.3 var(--font-family-base);
   --text-sm-label: 500 18px/1 var(--font-family-base);
   --text-sm-body-prominent: 600 16px/1.5 var(--font-family-base);
-  --text-sm-body-medium: 500 16px/1.5 var(--font-family-base);
   --text-sm-body-regular: 400 16px/1.5 var(--font-family-base);
-  --text-sm-body-strong: 500 18px/1.5 var(--font-family-base);
   --text-sm-caption: 400 13px/1.4 var(--font-family-base);
   --text-sm-tag: 400 14px/1.4 var(--font-family-base);
   --text-sm-footnote: 400 11px/1.4 var(--font-family-base);
@@ -343,8 +341,7 @@ a {
   height: 20px;
 }
 
-.mobile-only,
-.tablet-mobile-break {
+.mobile-only {
   display: none;
 }
 
@@ -588,7 +585,7 @@ main > section {
 
 @media (max-width: 1024px) {
   #particle-canvas {
-    display: none !important;
+    display: none;
   }
 }
 
@@ -627,19 +624,6 @@ main > section {
 .icon-circle-arrow-right {
   mask-image: url('assets/images/circle-arrow-right.svg');
   -webkit-mask-image: url('assets/images/circle-arrow-right.svg');
-}
-
-.icon-download-circle {
-  mask-image: url('assets/images/download-circle.svg');
-  -webkit-mask-image: url('assets/images/download-circle.svg');
-}
-
-.case-title-mobile,
-.case-section .case-section-link-mobile,
-.skills-title-mobile,
-.skills-section .skills-section-link-mobile,
-.contact-mobile-break {
-  display: none;
 }
 
 .case-section {
@@ -702,11 +686,6 @@ main > section {
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
-  }
-
-  .case-card.card-small {
-    width: 610px;
-    flex-basis: 610px;
   }
 
   .case-card::after {
@@ -790,10 +769,6 @@ main > section {
     font-variation-settings: 'wdth' 105;
   }
 
-  .card-small .case-text h3 {
-    max-width: 570px;
-  }
-
   .case-text p {
     max-width: 570px;
     margin: 0;
@@ -802,11 +777,6 @@ main > section {
     font-weight: 400;
     line-height: 1.5;
     text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.25);
-  }
-
-  .card-small .case-text p {
-    max-width: 570px;
-    color: var(--text-primary);
   }
 
   .case-btn {
@@ -1504,23 +1474,6 @@ main > section {
     line-height: 1.3;
     font-variation-settings: 'wdth' 105;
     color: var(--text-primary);
-  }
-
-  .chapter-pipeline {
-    padding: 16px 20px;
-    background: var(--cards-bg-primary);
-    border-radius: 12px;
-    color: var(--text-primary) !important;
-    font-weight: 600;
-    margin: 8px 0 !important;
-    display: inline-block;
-  }
-
-  .chapter-subheading {
-    margin-top: 12px !important;
-    font-size: 20px !important;
-    font-weight: 700 !important;
-    color: var(--text-primary) !important;
   }
 
   /* WORKS CASES (DESKTOP) */
@@ -2233,18 +2186,6 @@ main > section {
     height: 375px;
   }
 
-  .case-title-desktop,
-  .skills-title-desktop {
-    display: inline;
-  }
-
-  .case-title-mobile,
-  .case-section .case-section-link-mobile,
-  .skills-title-mobile,
-  .skills-section .skills-section-link-mobile {
-    display: none;
-  }
-
   .case-section {
     width: 100%;
     min-height: 562px;
@@ -2312,8 +2253,7 @@ main > section {
     overflow: hidden;
   }
 
-  .case-card,
-  .case-card.card-small {
+  .case-card {
     position: relative;
     width: calc((100% - 20px) / 2);
     min-height: 450px;
@@ -2338,20 +2278,14 @@ main > section {
   }
 
   .case-text h3,
-  .works-page .case-text h2,
-  .card-small .case-text h3 {
+  .works-page .case-text h2 {
     width: 100%;
     max-width: none;
   }
 
-  .case-text p,
-  .card-small .case-text p {
+  .case-text p {
     width: 100%;
     max-width: none;
-  }
-
-  .card-small .case-text p {
-    color: var(--text-primary);
   }
 
   /* Works Hero Tablet */
@@ -2951,16 +2885,6 @@ main > section {
     white-space: nowrap;
   }
 
-  .case-title-desktop,
-  .case-section-link-desktop {
-    display: none;
-  }
-
-  .case-title-mobile,
-  .case-section .case-section-link-mobile {
-    display: inline-flex;
-  }
-
   .case-section .section-link {
     display: inline-flex;
     align-items: center;
@@ -2995,11 +2919,6 @@ main > section {
     overflow: hidden;
   }
 
-  .case-card.card-small {
-    width: 100%;
-    flex-basis: auto;
-  }
-
   .case-content {
     width: 100%;
     align-items: flex-start;
@@ -3017,20 +2936,14 @@ main > section {
   }
 
   .case-text h3,
-  .works-page .case-text h2,
-  .card-small .case-text h3 {
+  .works-page .case-text h2 {
     width: 100%;
     max-width: none;
   }
 
-  .case-text p,
-  .card-small .case-text p {
+  .case-text p {
     width: 100%;
     max-width: none;
-  }
-
-  .card-small .case-text p {
-    color: var(--text-primary);
   }
 
   .case-btn {
@@ -3357,12 +3270,6 @@ main > section {
   .optima-page .spec-title {
     font-size: 20px;
     line-height: 1.3;
-  }
-
-  .optima-page .chapter-pipeline {
-    padding: 12px 16px;
-    font-size: 14px;
-    word-break: break-word;
   }
 
   /* Works Cases Mobile */
@@ -3719,11 +3626,13 @@ main > section {
   filter: brightness(1.2);
 }
 .case-btn:disabled,
-.case-btn[aria-disabled="true"] {
+.case-btn[aria-disabled="true"],
+.case-btn:disabled:hover,
+.case-btn[aria-disabled="true"]:hover {
   pointer-events: none;
   cursor: default;
-  transform: none !important;
-  filter: none !important;
+  transform: none;
+  filter: none;
   color: var(--text-invert);
 }
 
@@ -3829,16 +3738,7 @@ main > section {
   font-variation-settings: 'wdth' 105;
 }
 
-.jobs-section .tag.fancy {
-  font: var(--text-lg-footnote);
-  font-variation-settings: 'wdth' 105;
-}
-
 @media (max-width: 1279px) {
-  .tablet-mobile-break {
-    display: inline;
-  }
-
   .desktop-break {
     display: none;
   }
@@ -3889,7 +3789,6 @@ main > section {
 
   .case-text h3,
   .works-page .case-text h2,
-  .card-small .case-text h3,
   .job-content h3,
   .skill-card h3,
   .contact-right h3 {
@@ -3908,7 +3807,6 @@ main > section {
   }
 
   .case-text p,
-  .card-small .case-text p,
   .job-desc,
   .skills-section .lang-row span {
     font: var(--text-lg-body);
@@ -3920,11 +3818,6 @@ main > section {
 
   .skills-section .lang-row strong {
     font: 600 18px/1.5 var(--font-family-base);
-  }
-
-  .jobs-section .tag.fancy {
-    font: var(--text-lg-footnote);
-    font-variation-settings: 'wdth' 105;
   }
 }
 
@@ -3953,7 +3846,6 @@ main > section {
 
   .case-text h3,
   .works-page .case-text h2,
-  .card-small .case-text h3,
   .job-content h3,
   .skill-card h3,
   .contact-right h3 {
@@ -3989,7 +3881,6 @@ main > section {
   }
 
   .case-text p,
-  .card-small .case-text p,
   .job-desc,
   .skills-section .lang-row span {
     font: var(--text-sm-body-regular);
@@ -4006,11 +3897,6 @@ main > section {
 
   .skills-section .lang-row strong {
     font: 600 16px/1.5 var(--font-family-base);
-  }
-
-  .jobs-section .tag.fancy {
-    font: var(--text-sm-footnote);
-    font-variation-settings: 'wdth' 105;
   }
 
   .footer-bottom > span {
