@@ -281,7 +281,11 @@
                         <h2 class="chapter-title">Компоненты: библиотека для реальной сборки</h2>
                         <div class="chapter-content">
                             <div class="chapter-banner-wrap">
-                                <img src="assets/images/optima-components.webp" alt="Библиотека компонентов OptimaService" class="chapter-banner-img" width="2480" height="900" loading="lazy">
+                                <picture>
+                                    <source media="(max-width: 767px)" srcset="assets/images/optima-components-mobile.webp" width="660" height="400">
+                                    <source media="(min-width: 768px) and (max-width: 1279px)" srcset="assets/images/optima-components-tablet.webp" width="1520" height="560">
+                                    <img src="assets/images/optima-components.webp" alt="Библиотека компонентов OptimaService" class="chapter-banner-img" width="2480" height="900" loading="lazy">
+                                </picture>
                             </div>
                             <div class="chapter-text">
                                 <p>Библиотека включала кнопки, поля ввода, иконки, карточки товаров, элементы навигации и другие базовые компоненты. На их основе были собраны более крупные составные компоненты и готовые секции, что ускорило создание новых макетов. Дизайнер начинал экран с выбора подходящей секции, а не с поиска и копирования старых макетов.</p>
