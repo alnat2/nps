@@ -390,6 +390,16 @@ a {
   height: 1160px;
   max-width: none;
   pointer-events: none;
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(19, 71, 59, 0.92) 0%,
+    rgba(19, 71, 59, 0.87) 20%,
+    rgba(19, 71, 59, 0.67) 40%,
+    rgba(19, 71, 59, 0.36) 60%,
+    rgba(19, 71, 59, 0.12) 80%,
+    rgba(19, 71, 59, 0.03) 92%,
+    rgba(19, 71, 59, 0) 100%
+  );
 }
 
 main > section {
@@ -1871,6 +1881,16 @@ main > section {
     height: 744px;
     pointer-events: none;
     z-index: 0;
+    background: radial-gradient(
+      ellipse 50% 50% at 50% 50%,
+      rgba(66, 84, 80, 0.86) 0%,
+      rgba(66, 84, 80, 0.78) 20%,
+      rgba(66, 84, 80, 0.54) 40%,
+      rgba(66, 84, 80, 0.27) 60%,
+      rgba(66, 84, 80, 0.08) 80%,
+      rgba(66, 84, 80, 0.02) 92%,
+      rgba(66, 84, 80, 0) 100%
+    );
   }
 
   .contact-texture {
