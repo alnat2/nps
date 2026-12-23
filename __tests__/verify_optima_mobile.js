@@ -1,18 +1,19 @@
+const { getChromePath, startStaticServer } = require("./helpers");
 const puppeteer = require('puppeteer');
 const path = require('path');
 
 (async () => {
     try {
         const browser = await puppeteer.launch({
-            executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+            executablePath: getChromePath(),
             headless: true,
             args: ['--allow-file-access-from-files', '--no-sandbox', '--disable-setuid-sandbox']
         });
         const page = await browser.newPage();
         await page.setViewport({ width: 360, height: 800, deviceScaleFactor: 1 });
         
-        const localPath = 'file://' + path.resolve(__dirname, '../optima.html');
-        await page.goto(localPath, { waitUntil: 'networkidle0' });
+        const { server, url } = await startStaticServer();
+        await page.goto(`${url}/optima.html`, { waitUntil: 'networkidle2' });
         await page.evaluate(() => document.fonts.ready);
         
         const hero = await page.$('.scase-hero-section');
@@ -50,6 +51,7 @@ const path = require('path');
 
         console.log('Mobile screenshots complete!');
         await browser.close();
+        server.close();
     } catch (e) {
         console.error(e);
         process.exit(1);

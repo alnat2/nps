@@ -1,10 +1,11 @@
+const { getChromePath, startStaticServer } = require("./helpers");
 const puppeteer = require('puppeteer');
 
 (async () => {
   const browser = await puppeteer.launch({ headless: 'new' });
   const page = await browser.newPage();
   await page.setViewport({ width: 360, height: 726 });
-  await page.goto('file:///Users/cross/Desktop/VirtualBuddyShared/Vm-IX/my-projects/nps/index.html');
+  await page.goto('http://127.0.0.1:8000/index.html');
 
   const data = await page.evaluate(() => {
     function getInfo(selector) {

@@ -1,3 +1,4 @@
+const { getChromePath, startStaticServer } = require("./helpers");
 const puppeteer = require('puppeteer');
 const fs = require('fs');
 const path = require('path');
@@ -11,8 +12,8 @@ const path = require('path');
         await page.setViewport({ width: 1440, height: 900 });
         
         // Go to the local index.html
-        const localPath = 'file://' + path.resolve(__dirname, '../index.html');
-        await page.goto(localPath, { waitUntil: 'networkidle0' });
+        const { server, url } = await startStaticServer();
+        await page.goto(`${url}/index.html`, { waitUntil: 'networkidle2' });
         
         // Ensure fonts are loaded
         await page.evaluate(() => document.fonts.ready);
@@ -29,12 +30,13 @@ const path = require('path');
         const diffHtmlPath = path.resolve(__dirname, 'diff_desktop.html');
         fs.writeFileSync(diffHtmlPath, html);
         
-        await page.goto('file://' + diffHtmlPath);
+        await page.goto(`${url}/__tests__/diff_desktop.html`);
         
         const diffScreenshotPath = path.resolve(__dirname, 'diff_desktop_result.png');
         await page.screenshot({ path: diffScreenshotPath });
         
         await browser.close();
+        server.close();
         console.log('Success');
     } catch(e) {
         console.error(e);

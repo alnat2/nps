@@ -1,9 +1,10 @@
+const { getChromePath, startStaticServer } = require("./helpers");
 const puppeteer = require('puppeteer');
 
 (async () => {
   const browser = await puppeteer.launch({
     headless: 'new',
-    executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    executablePath: getChromePath(),
     args: ['--no-sandbox', '--disable-setuid-sandbox'],
   });
   const page = await browser.newPage();

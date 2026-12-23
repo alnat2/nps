@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { PNG } = require('/Users/cross/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/pngjs');
+const { PNG } = require("pngjs");
 
 const root = path.resolve(__dirname, '..');
 

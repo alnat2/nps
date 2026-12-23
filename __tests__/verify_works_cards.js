@@ -1,15 +1,17 @@
+const { getChromePath, startStaticServer } = require("./helpers");
 const fs = require('fs');
 const path = require('path');
 const puppeteer = require('puppeteer');
 
 async function main() {
   const browser = await puppeteer.launch({
-    executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    executablePath: getChromePath(),
     args: ['--allow-file-access-from-files', '--no-sandbox'],
   });
 
   const page = await browser.newPage();
-  const filePath = 'file://' + path.resolve(__dirname, '../works.html');
+  const { server, url } = await startStaticServer();
+  const filePath = `${url}/works.html`;
 
   // 1. Desktop 1440
   await page.setViewport({ width: 1440, height: 1800, deviceScaleFactor: 1 });
@@ -25,7 +27,7 @@ async function main() {
       cardCount: cards.length,
       cards: cards.map(c => {
         const r = c.getBoundingClientRect();
-        const title = c.querySelector('h3') ? c.querySelector('h3').innerText.trim() : '';
+        const title = c.querySelector('h2, h3') ? c.querySelector('h2, h3').innerText.trim() : '';
         const desc = c.querySelector('p') ? c.querySelector('p').innerText.trim() : '';
         const tags = Array.from(c.querySelectorAll('.tag')).map(t => t.innerText.trim());
         const link = c.querySelector('.case-btn') ? c.querySelector('.case-btn').getAttribute('href') : '';
@@ -103,6 +105,8 @@ async function main() {
   });
 
   await browser.close();
+  server.close();
+  server.close();
 
   console.log(JSON.stringify({ desktopMetrics, tabletMetrics, mobileMetrics }, null, 2));
 }

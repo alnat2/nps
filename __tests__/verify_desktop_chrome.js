@@ -1,16 +1,18 @@
+const { getChromePath, startStaticServer } = require("./helpers");
 const fs = require('fs');
 const path = require('path');
 const puppeteer = require('puppeteer');
 
 async function main() {
   const browser = await puppeteer.launch({
-    executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    executablePath: getChromePath(),
     args: ['--allow-file-access-from-files', '--no-sandbox'],
   });
 
   const page = await browser.newPage();
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
-  await page.goto('file://' + path.resolve(__dirname, '../index.html'), {
+  const { server, url } = await startStaticServer();
+  await page.goto(`${url}/index.html`, {
     waitUntil: 'networkidle0',
   });
   await page.evaluate(() => document.fonts.ready);
@@ -51,6 +53,7 @@ async function main() {
   });
 
   await browser.close();
+  server.close();
 
   fs.writeFileSync(
     path.resolve(__dirname, 'desktop_1440_verify_metrics.json'),
