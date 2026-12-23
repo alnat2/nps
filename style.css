@@ -525,7 +525,7 @@ main > section {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 1px 1px 1px 0px #5e3f28, inset -1px -1px 1px 0px #3c2717;
+  box-shadow: inset 1px 1px 1px 0px #664f3d, inset -1px -1px 1px 0px #3c2717;
   pointer-events: none;
 }
 
