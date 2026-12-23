@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const mobileVideoMQ = window.matchMedia('(max-width: 767px)');
         const reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-        const syncHeroVideoPoster = (shouldReload = false) => {
+        const syncHeroVideo = (shouldReload = false) => {
             heroVideos.forEach((video) => {
                 const targetPoster = mobileVideoMQ.matches
                     ? video.dataset.posterMobile
@@ -142,22 +142,26 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (targetPoster && video.getAttribute('poster') !== targetPoster) {
                     video.setAttribute('poster', targetPoster);
                 }
-                if (shouldReload && !reducedMotionMQ.matches) {
-                    video.load();
-                    video.play().catch(() => {});
+
+                if (reducedMotionMQ.matches) {
+                    video.preload = 'none';
+                    video.pause();
+                    if (video.readyState > 0) {
+                        video.currentTime = 0;
+                    }
+                    return;
                 }
+
+                video.preload = 'auto';
+                if (shouldReload || video.readyState === 0) {
+                    video.load();
+                }
+                video.play().catch(() => {});
             });
         };
 
-        syncHeroVideoPoster(false);
-        mobileVideoMQ.addEventListener('change', () => syncHeroVideoPoster(true));
-
-        if (reducedMotionMQ.matches) {
-            heroVideos.forEach((video) => {
-                video.removeAttribute('autoplay');
-                video.pause();
-                video.currentTime = 0;
-            });
-        }
+        syncHeroVideo(false);
+        mobileVideoMQ.addEventListener('change', () => syncHeroVideo(true));
+        reducedMotionMQ.addEventListener('change', () => syncHeroVideo(false));
     }
 });
