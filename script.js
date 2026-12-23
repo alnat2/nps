@@ -133,6 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (heroVideos.length > 0) {
         const mobileVideoMQ = window.matchMedia('(max-width: 767px)');
         const reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const videosNeedingReload = new WeakSet();
 
         const syncHeroVideo = (shouldReload = false) => {
             heroVideos.forEach((video) => {
@@ -144,6 +145,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 if (reducedMotionMQ.matches) {
+                    if (shouldReload) {
+                        videosNeedingReload.add(video);
+                    }
                     video.preload = 'none';
                     video.pause();
                     if (video.readyState > 0) {
@@ -152,10 +156,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     return;
                 }
 
-                video.preload = 'auto';
-                if (shouldReload) {
+                const mustReload = shouldReload || videosNeedingReload.has(video);
+                if (mustReload) {
+                    videosNeedingReload.delete(video);
+                    // Keep preload='none' during load() so Chromium doesn't fetch and abort the old source.
+                    video.preload = 'none';
                     video.load();
                 }
+
+                video.preload = 'auto';
                 video.play().catch(() => {});
             });
         };
