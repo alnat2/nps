@@ -1460,20 +1460,30 @@ main > section {
     border-radius: 20px;
   }
 
+  .chapter-list-plain {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .chapter-list-plain li {
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+  }
+
   .component-spec-card {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    margin-top: 8px;
+    gap: 0;
+    margin: 0;
   }
 
   .spec-title {
     margin: 0;
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 1.3;
-    font-variation-settings: 'wdth' 105;
-    color: var(--text-primary);
+    font: inherit;
+    font-variation-settings: inherit;
+    color: inherit;
   }
 
   /* WORKS CASES (DESKTOP) */
@@ -3265,11 +3275,6 @@ main > section {
     border-radius: 20px;
     overflow: hidden;
     flex-shrink: 0;
-  }
-
-  .optima-page .spec-title {
-    font-size: 20px;
-    line-height: 1.3;
   }
 
   /* Works Cases Mobile */
