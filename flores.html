@@ -6,7 +6,8 @@
     <meta name="description" content="Flores Hub: архитектура B2B-платформы, сценарии поставок и UI-кит на MUI. Кейс UX/UI дизайнера Александра Белоглазкина.">
     <title>Flores Hub — Александр Белоглазкин</title>
     <link rel="preload" href="fonts/TikTokSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/flores-hub-poster.webp" as="image" type="image/webp" fetchpriority="high">
+    <link rel="preload" href="assets/flores-hub-poster.webp" as="image" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
+    <link rel="preload" href="assets/flores-hub-mobile-poster.webp" as="image" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
     <link rel="stylesheet" href="style.css?v=20261217-1">
     <link rel="icon" href="favicon.ico?v=3" sizes="32x32">
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=3">
@@ -77,12 +78,20 @@
                     </div>
 
                     <article class="case-card case-card-featured scase-banner-card flores-banner-card">
-                        <video class="case-bg case-bg-video" autoplay loop muted playsinline poster="assets/flores-hub-poster.webp" data-poster-desktop="assets/flores-hub-poster.webp" data-poster-mobile="assets/flores-hub-mobile-poster.webp" width="1240" height="450" aria-hidden="true">
+                        <video class="case-bg case-bg-video" autoplay loop muted playsinline data-poster-desktop="assets/flores-hub-poster.webp" data-poster-mobile="assets/flores-hub-mobile-poster.webp" width="1240" height="450" aria-hidden="true">
                             <source src="assets/flores-hub-hero-mobile.av1.mp4" type='video/mp4; codecs="av01.0.09M.08"' media="(max-width: 767px)">
                             <source src="assets/flores-hub-hero-mobile.h264.mp4" type="video/mp4" media="(max-width: 767px)">
                             <source src="assets/flores-hub-hero.av1.mp4" type='video/mp4; codecs="av01.0.09M.08"'>
                             <source src="assets/flores-hub-hero.h264.mp4" type="video/mp4">
                         </video>
+                        <script>
+                            (function () {
+                                var v = document.currentScript.previousElementSibling;
+                                if (!v) return;
+                                var isMob = window.matchMedia('(max-width: 767px)').matches;
+                                v.setAttribute('poster', isMob ? v.dataset.posterMobile : v.dataset.posterDesktop);
+                            })();
+                        </script>
                         <div class="case-content">
                             <div class="tags"></div>
                             <div class="case-text">
