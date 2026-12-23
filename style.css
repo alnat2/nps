@@ -31,7 +31,7 @@
   --text-sm-body-strong: 500 18px/1.5 var(--font-family-base);
   --text-sm-caption: 400 13px/1.4 var(--font-family-base);
   --text-sm-tag: 400 14px/1.4 var(--font-family-base);
-  --text-sm-footnote: 400 12px/1.4 var(--font-family-base);
+  --text-sm-footnote: 400 11px/1.4 var(--font-family-base);
   --bg-color: #211d1d;
   --text-primary: #e1e1e1;
   --text-secondary: #a8a7a7;
@@ -4008,6 +4008,6 @@ main > section {
   }
 
   .jobs-section .job-date {
-    font: 400 11px/1.4 var(--font-family-base);
+    font: var(--text-sm-footnote);
   }
 }
