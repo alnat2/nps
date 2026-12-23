@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 3. Scroll Spy for Navigation Links
-    const sections = document.querySelectorAll('section[id]');
+    const sections = document.querySelectorAll('main > section');
     const navLinks = document.querySelectorAll('.desktop-only .nav-item');
 
     if (sections.length > 0 && navLinks.length > 0) {
@@ -109,10 +109,10 @@ document.addEventListener('DOMContentLoaded', () => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
                     const id = entry.target.getAttribute('id');
-                    if (!id) return;
 
-                    // Remove active from all links
+                    // Remove active from all links (also clears state when back on hero)
                     navLinks.forEach((link) => link.classList.remove('active'));
+                    if (!id) return;
 
                     // Add active to current section's link
                     const activeLink = document.querySelector(`.desktop-only .nav-item[href="#${id}"]`);
