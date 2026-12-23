@@ -78,10 +78,10 @@
                     </div>
 
                     <article class="case-card case-card-featured scase-banner-card flores-banner-card">
-                        <video class="case-bg case-bg-video" autoplay loop muted playsinline preload="metadata" data-poster-desktop="assets/flores-hub-poster.webp" data-poster-mobile="assets/flores-hub-mobile-poster.webp" width="1240" height="450" aria-hidden="true">
-                            <source src="assets/flores-hub-hero-mobile.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"' media="(max-width: 767px)">
+                        <video class="case-bg case-bg-video" autoplay loop muted playsinline data-poster-desktop="assets/flores-hub-poster.webp" data-poster-mobile="assets/flores-hub-mobile-poster.webp" width="1240" height="450" aria-hidden="true">
+                            <source src="assets/flores-hub-hero-mobile.av1.mp4" type='video/mp4; codecs="av01.0.09M.08"' media="(max-width: 767px)">
                             <source src="assets/flores-hub-hero-mobile.h264.mp4" type="video/mp4" media="(max-width: 767px)">
-                            <source src="assets/flores-hub-hero.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
+                            <source src="assets/flores-hub-hero.av1.mp4" type='video/mp4; codecs="av01.0.09M.08"'>
                             <source src="assets/flores-hub-hero.h264.mp4" type="video/mp4">
                         </video>
                         <script>
@@ -90,10 +90,6 @@
                                 if (!v) return;
                                 var isMob = window.matchMedia('(max-width: 767px)').matches;
                                 v.setAttribute('poster', isMob ? v.dataset.posterMobile : v.dataset.posterDesktop);
-                                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                                    v.removeAttribute('autoplay');
-                                    v.preload = 'none';
-                                }
                             })();
                         </script>
                         <div class="case-content">
