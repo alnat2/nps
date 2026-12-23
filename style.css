@@ -2094,7 +2094,7 @@ main > section {
 
   .hero-bg {
     top: 24px;
-    left: calc(50% + 16px);
+    left: calc(50% - 100px);
     width: 720px;
     height: 544px;
     transform: none;
@@ -2106,8 +2106,8 @@ main > section {
   }
 
   .hero-glowing-img {
-    width: 1020px;
-    height: 730px;
+    width: 1240px;
+    height: 950px;
   }
 
   .hero-content {
@@ -2763,20 +2763,21 @@ main > section {
 
   .hero-bg {
     top: -128px;
-    left: calc(50% - 28px);
+    left: calc(50% - 260px);
     width: 507px;
     height: 510px;
     transform: none;
   }
 
   .hero-glowing-wrapper {
-    width: 320px;
-    height: 220px;
+    width: 400px;
+    height: 320px;
+    transform: rotate(46.48deg);
   }
 
   .hero-glowing-img {
-    width: 700px;
-    height: 560px;
+    width: 1000px;
+    height: 920px;
   }
   
   .hero-avatar {
