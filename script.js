@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 video.preload = 'auto';
-                if (shouldReload || video.readyState === 0) {
+                if (shouldReload) {
                     video.load();
                 }
                 video.play().catch(() => {});
