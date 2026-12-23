@@ -627,7 +627,7 @@ main > section {
 .case-section {
     width: 100%;
     min-height: 642px;
-    padding: 64px 100px;
+    padding: 64px 20px;
     background-color: transparent;
     display: flex;
     flex-direction: column;
@@ -1540,7 +1540,7 @@ main > section {
   .jobs-section {
     width: 100%;
     min-height: auto;
-    padding: 64px 100px;
+    padding: 64px 20px;
     background-color: var(--bg-color);
     display: flex;
     flex-direction: column;
@@ -1684,7 +1684,7 @@ main > section {
   .skills-section {
     width: 100%;
     min-height: auto;
-    padding: 64px 100px;
+    padding: 64px 20px;
     background-color: var(--bg-color);
     display: flex;
     flex-direction: column;
@@ -1893,7 +1893,7 @@ main > section {
     width: 100%;
     min-height: 426px;
     flex: 0 0 auto;
-    padding: 80px 100px;
+    padding: 80px max(20px, calc((100% - 1240px) / 2));
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1997,7 +1997,7 @@ main > section {
     width: 100%;
     min-height: 68px;
     flex: 0 0 auto;
-    padding: 24px 100px;
+    padding: 24px max(20px, calc((100% - 1240px) / 2));
     border-top: 1px solid rgba(140, 145, 158, 0.15);
     display: flex;
     align-items: center;
@@ -2038,6 +2038,8 @@ main > section {
   }
 
   .top-nav {
+    max-width: 800px;
+    margin: 0 auto;
     justify-content: space-between;
     gap: 0;
     padding: 0 20px;
