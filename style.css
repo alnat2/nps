@@ -361,6 +361,14 @@ a {
   overflow: hidden;
 }
 
+.hero-bg-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .hero-bg {
   position: absolute;
   top: -56px;
