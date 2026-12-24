@@ -39,3 +39,25 @@ Tasks across all pages (`index.html`, `works.html`, `cpro.html`, `optima.html`):
 - Add `og:type`, `og:title`, `og:description`, `og:url`, `og:image` and `twitter:card` meta tags (required for clean link previews in Telegram and other messengers).
 - Add `<link rel="canonical" ...>` and `<meta name="theme-color" ...>`.
 - Add `robots.txt` and `sitemap.xml` at the site root.
+
+## CSS workaround: `.kpi-section` horizontal scroll shadow unclipping
+
+Status: active workaround.
+
+Where: `style.css` — `.optima-page .kpi-section, .flores-page .kpi-section` inside `@media (min-width: 768px) and (max-width: 1279px)` and `@media (max-width: 767px)`.
+
+Why: In Figma, `kpi-section` has clipping disabled, so `.kpi-card`'s drop shadow (`4px 4px 12px 0px #160c04`) renders freely into the 40px gap below the row while the frame height stays exact (`259px` tablet, `239px` mobile Flores, `215px` mobile Optima). In CSS, `overflow-x: auto` forces vertical clipping too (you cannot pair `overflow-x: auto` with `overflow-y: visible`), which cuts off the bottom shadow.
+
+Workaround applied:
+
+```css
+padding-bottom: 16px;
+margin-bottom: -16px;
+```
+
+- `padding-bottom: 16px` gives the full vertical shadow (`4px` offset + `12px` blur) space to render inside the scroll container without clipping.
+- `margin-bottom: -16px` cancels the extra box height in document flow so the vertical spacing to the next chapter matches Figma (`40px`).
+
+Caveat for audits: `element.getBoundingClientRect().height` on `.kpi-section` itself will report `+16px` taller than the Figma frame height on `800px` and `360px` viewports. Measure the visible `.kpi-card` height and the `y`-position / spacing to the next section instead.
+
+Note: If card shadows or vertical spacing under `.kpi-section` ever change, update both `padding-bottom` and the matching negative `margin-bottom` together (or drop the workaround if the horizontal scroller or outer shadow is removed).

@@ -18,6 +18,7 @@
   --text-lg-label: 500 18px/1 var(--font-family-base);
   --text-lg-body: 400 18px/1.5 var(--font-family-base);
   --text-lg-body-medium: 500 18px/1.5 var(--font-family-base);
+  --text-lg-body-prominent: 600 18px/1.5 var(--font-family-base);
   --text-lg-caption: 400 14px/1.4 var(--font-family-base);
   --text-lg-footnote: 400 12px/1.4 var(--font-family-base);
   --text-sm-h1: 800 36px/1.3 var(--font-family-base);
@@ -1085,9 +1086,7 @@ main > section {
   }
 
   .highlight-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
+    display: block;
     font: var(--text-lg-body);
     font-variation-settings: 'wdth' 100;
     color: var(--text-secondary);
@@ -1095,11 +1094,6 @@ main > section {
 
   .highlight-bullet {
     color: var(--text-accent);
-    flex-shrink: 0;
-  }
-
-  .highlight-text {
-    flex: 1;
   }
 
   .case-process-card {
@@ -1129,7 +1123,7 @@ main > section {
   .process-card-desc {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 0;
   }
 
   .process-card-desc p {
@@ -1242,9 +1236,16 @@ main > section {
     grid-row: 2;
   }
 
-  .highlight-desc p + p,
-  .highlight-desc .highlight-list + .highlight-note {
+  .optima-highlighters .highlight-product .highlight-desc p + p {
+    margin-top: 0;
+  }
+
+  .highlight-desc p + p {
     margin-top: 16px;
+  }
+
+  .highlight-desc .highlight-list + .highlight-note {
+    margin-top: 1.5em;
   }
 
   .highlight-note {
@@ -1382,13 +1383,11 @@ main > section {
   }
 
   .chapter-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
+    display: block;
     line-height: 1.5;
   }
 
-  .chapter-text-only .chapter-list li {
+  .chapter-text-only .chapter-list:not(.chapter-tokens-list):not(.chapter-accent-list) li {
     padding-left: 16px;
     position: relative;
   }
@@ -1400,8 +1399,8 @@ main > section {
     color: var(--text-secondary);
   }
 
-  .chapter-tokens-list li,
-  .chapter-accent-list li {
+  .chapter-text-only .chapter-tokens-list li,
+  .chapter-text-only .chapter-accent-list li {
     padding-left: 0;
   }
 
@@ -1614,7 +1613,7 @@ main > section {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 0;
     color: var(--text-secondary);
     font-size: 16px;
     font-weight: 400;
@@ -1623,11 +1622,21 @@ main > section {
 
   .job-desc strong {
     display: block;
-    margin: 0 0 4px;
+    margin: 0;
     color: var(--text-primary);
     font-size: 18px;
     font-weight: 600;
     line-height: 1.5;
+  }
+
+  .job-desc > strong + * {
+    margin-top: 4px;
+  }
+
+  .job-desc > p + strong,
+  .job-desc > ul + strong,
+  .job-desc > p + p {
+    margin-top: 8px;
   }
 
   .job-desc p {
@@ -1648,7 +1657,7 @@ main > section {
 
   .job-desc li {
     position: relative;
-    padding-left: 14px;
+    padding-left: 0;
     margin: 0;
     color: var(--text-secondary);
     font-size: 16px;
@@ -1657,9 +1666,8 @@ main > section {
   }
 
   .job-desc li::before {
-    content: '•';
-    position: absolute;
-    left: 0;
+    content: '• ';
+    position: static;
     color: var(--text-accent);
     font-size: 16px;
     line-height: 1.5;
@@ -2430,7 +2438,12 @@ main > section {
     scroll-snap-type: x proximity;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    padding-bottom: 4px;
+    /* Shadow unclipping hack: overflow-x: auto forces vertical clipping of
+       .kpi-card's drop shadow (4px 4px 12px). Extra bottom padding lets the
+       shadow render inside the scroll container; matching negative margin
+       preserves Figma's 40px rhythm to the next chapter. See TECH_DEBT.md. */
+    padding-bottom: 16px;
+    margin-bottom: -16px;
     justify-content: flex-start;
   }
 
@@ -2872,7 +2885,6 @@ main > section {
 
   .case-section {
     width: 100%;
-    min-height: 968px;
     padding: 24px 16px;
     display: flex;
     flex-direction: column;
@@ -3044,6 +3056,11 @@ main > section {
     width: 100%;
   }
 
+  body.optima-page .scase-banner-card {
+    height: 396px;
+    min-height: 396px;
+  }
+
   .scase-banner-card .case-text h2 {
     font: var(--text-sm-h2);
     font-variation-settings: 'wdth' 105;
@@ -3116,7 +3133,8 @@ main > section {
   }
 
   .highlight-desc,
-  .highlight-list li {
+  .highlight-list li,
+  .highlight-note {
     font: var(--text-sm-body-regular);
     font-variation-settings: 'wdth' 100;
   }
@@ -3179,7 +3197,12 @@ main > section {
     scroll-snap-type: x proximity;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    padding-bottom: 4px;
+    /* Shadow unclipping hack: overflow-x: auto forces vertical clipping of
+       .kpi-card's drop shadow (4px 4px 12px). Extra bottom padding lets the
+       shadow render inside the scroll container; matching negative margin
+       preserves Figma's 40px rhythm to the next chapter. See TECH_DEBT.md. */
+    padding-bottom: 16px;
+    margin-bottom: -16px;
     box-sizing: border-box;
     justify-content: flex-start;
   }
@@ -3193,7 +3216,7 @@ main > section {
   .flores-page .kpi-card {
     flex: 0 0 300px;
     width: 300px;
-    height: 215px;
+    height: auto;
     min-height: 215px;
     padding: 24px;
     scroll-snap-align: start;
@@ -3342,6 +3365,7 @@ main > section {
     display: flex;
     flex-direction: column;
     align-items: stretch;
+    gap: 0;
     overflow: hidden;
   }
 
@@ -3393,14 +3417,24 @@ main > section {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 0;
     color: var(--text-secondary);
   }
 
   .job-desc strong {
     display: block;
-    margin: 0 0 6px;
+    margin: 0;
     color: var(--text-primary);
+  }
+
+  .job-desc > strong + * {
+    margin-top: 6px;
+  }
+
+  .job-desc > p + strong,
+  .job-desc > ul + strong,
+  .job-desc > p + p {
+    margin-top: 8px;
   }
 
 
@@ -3730,7 +3764,7 @@ main > section {
 
 .job-desc strong,
 .lang-row strong {
-  font: var(--text-lg-body-medium);
+  font: var(--text-lg-body-prominent);
 }
 
 .tag,
@@ -3819,7 +3853,7 @@ main > section {
   }
 
   .job-desc strong {
-    font: var(--text-lg-body-medium);
+    font: var(--text-lg-body-prominent);
   }
 
   .skills-section .lang-row strong {
